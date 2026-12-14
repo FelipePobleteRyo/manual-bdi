@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manual BDI</title>
+<meta name="claude:search" content="Guía de bolsillo ordenada de la Brigada de Investigaciones (BDI), una brigada de roleplay. Reúne unidades, alfabeto radiofónico, claves Q y códigos numéricos con buscador, jerarquía, armamento, criminalística, base legal y procedimientos policiales. Estilo de sitio institucional policial chileno: azul marino, acento amarillo y títulos condensados, con menú de secciones arriba.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Open+Sans:wght@400;600;700&family=Roboto+Slab:wght@900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efefef,#0a1424);--card:light-dark(#fff,#112038);--ink:light-dark(#1c2533,#e6ebf3);--mut:light-dark(#555f6d,#a3b1c6);--navy:#00224c;--y:#ffd100;--red:#d52b1e;--line:light-dark(#dcdcdc,#22375a);--chip:light-dark(#e3e8ef,#18304f);--hd:light-dark(#00224c,#ffffff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Open Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;line-height:1.1;margin:0;font-weight:500;color:var(--hd)}
+h2{font-size:clamp(28px,4vw,38px);margin-bottom:18px;padding-bottom:10px;border-bottom:3px solid var(--y);display:inline-block}h2 span{color:inherit}
+h3{font-size:21px;margin:26px 0 10px}
+section{max-width:1240px;margin:0 auto;padding:44px 20px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.card{background:var(--card);border-top:2px solid var(--navy);box-shadow:0 1px 3px #0002;padding:20px}
+:root[data-theme=dark] .card{border-top-color:var(--y)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .card{border-top-color:var(--y)}}
+.card>b:first-child{font:500 20px Oswald,sans-serif;color:var(--hd);display:block;margin-bottom:4px}
+.card p{margin:6px 0 0;color:var(--mut)}
+ul,ol{margin:0;padding-inline-start:20px}li{margin:4px 0}
+b{font-weight:700}.note{background:var(--navy);color:#fff;border-left:8px solid var(--y);padding:18px 22px;font-weight:600;margin-top:16px}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<style>
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+h2{position:relative;border-bottom:0}h2::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--y);transition:width .9s .2s ease}
+.reveal.in h2::after,h2.in::after{width:100%}
+#prog{position:fixed;top:0;left:0;height:4px;background:var(--y);width:0;z-index:50}
+#up{position:fixed;right:18px;bottom:18px;width:52px;height:52px;border-radius:50%;border:3px solid var(--navy);background:var(--y);color:var(--navy);font-size:24px;cursor:pointer;opacity:0;transform:scale(.5);transition:.3s;z-index:40}
+#up.show{opacity:1;transform:none}
+.tool{background:var(--card);box-shadow:0 2px 10px #0002;border-top:4px solid var(--y);padding:22px;margin-top:18px}
+.tool h4{font:500 22px Oswald,sans-serif;margin:0 0 6px;color:var(--hd)}
+.tool .sub{margin:0 0 14px;color:var(--mut);font-size:15px}
+input.f,select.f{font:16px "Open Sans";padding:11px 14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;width:100%}
+input.f:focus,select.f:focus{outline:none;border-color:var(--y)}
+.b{font:600 15px "Open Sans";border:0;border-radius:999px;padding:11px 24px;background:var(--navy);color:#fff;cursor:pointer;min-height:44px;transition:transform .15s,background .2s}
+.b:hover{transform:translateY(-2px)}.b:active{transform:scale(.96)}.b.y{background:var(--y);color:#00224c}
+.b:focus-visible,.opt:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes sweep{0%{transform:translateX(-160px) skewX(-20deg)}55%,100%{transform:translateX(260px) skewX(-20deg)}}
+@keyframes slidein{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
+@keyframes blink{50%{opacity:0}}
+</style>
+<style>
+.layout{display:grid;grid-template-columns:280px minmax(0,1fr);align-items:start}
+main{padding-top:20px;min-width:0}
+main section{max-width:1080px}
+main .hero{max-width:1080px}
+aside#side{position:sticky;top:0;height:100vh;background:var(--navy);color:#fff;z-index:30}
+.side-in{height:100%;overflow-y:auto;padding:20px 0 24px;display:flex;flex-direction:column;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent}
+.side-hd{display:flex;justify-content:space-between;align-items:center;padding:0 20px 12px}
+.side-hd b{font:500 20px Oswald,sans-serif;color:var(--y)}
+#sideX{display:none;background:none;border:0;color:#fff;font-size:22px;cursor:pointer;width:44px;height:44px}
+#sideQ{margin:0 16px 12px;font:15px "Open Sans";padding:10px 14px;border-radius:999px;border:2px solid #2a4f85;background:#0c3264;color:#fff}
+#sideQ:focus{outline:none;border-color:var(--y)}
+#sideNav a{display:flex;align-items:center;gap:10px;color:#dfe7f2;text-decoration:none;padding:9px 20px;border-left:4px solid transparent;transition:background .2s,border-color .2s,color .2s,padding .2s}
+#sideNav a:hover,#sideNav a:focus-visible{background:#0c3264;color:#fff;outline:none;padding-left:24px}
+#sideNav a.l1{font:500 17px Oswald,sans-serif}
+#sideNav a.l1 .n{flex:none;width:26px;height:26px;border-radius:50%;background:#0c3264;display:grid;place-items:center;font-size:13px;transition:background .2s,color .2s}
+#sideNav a.l1.on{background:#0c3264;border-left-color:var(--y);color:#fff}
+#sideNav a.l1.on .n{background:var(--y);color:#00224c}
+#sideNav .subs{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+#sideNav .subs>div{overflow:hidden}
+#sideNav .grp.open .subs,#sideNav.q .subs{grid-template-rows:1fr}
+#sideNav a.l2{font-size:13.5px;padding:6px 20px 6px 56px;color:#b8c6da}
+#sideNav a.l2.on{color:var(--y);font-weight:700}
+#sideNav .hide{display:none}
+.pf{margin:0 16px 14px;padding:12px;background:#0c3264;border-radius:10px;display:grid;gap:8px}.pf b{font:500 15px Oswald,sans-serif;color:var(--y)}.pf select{font:15px "Open Sans";padding:9px 10px;border-radius:8px;border:2px solid #2a4f85;background:#00224c;color:#fff;width:100%}.pf select:focus{outline:none;border-color:var(--y)}.pf small{color:#9fb2cc;font-size:12px;min-height:1em}
+.side-ft{margin-top:auto;padding:20px;font:italic 13px "Open Sans";color:#9fb2cc;border-top:1px solid #ffffff22}
+#burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:46px;height:46px;background:none;border:2px solid #ffffff55;border-radius:8px;cursor:pointer;padding:0 10px;margin-bottom:16px}
+#burger i{display:block;height:3px;background:#fff;border-radius:2px;transition:.3s}
+#veil{display:none}
+@media(max-width:1000px){
+ .layout{grid-template-columns:minmax(0,1fr)}
+ aside#side{position:fixed;left:0;top:0;width:min(300px,86vw);transform:translateX(-102%);transition:transform .35s cubic-bezier(.2,.7,.2,1);box-shadow:8px 0 30px #0006}
+ body.menu aside#side{transform:none}
+ #veil{display:block;position:fixed;inset:0;background:#0008;opacity:0;pointer-events:none;transition:opacity .3s;z-index:25}
+ body.menu #veil{opacity:1;pointer-events:auto}
+ #burger{display:flex}#sideX{display:block}
+ .top-in{align-items:center}
+}
+.ess{background:var(--navy);color:#fff;padding:18px 22px;margin:0 0 20px;display:grid;gap:8px;grid-template-columns:auto minmax(0,1fr);align-items:start;border-left:6px solid var(--y)}
+.ess b.t{font:500 15px Oswald,sans-serif;color:var(--y);grid-column:1/-1}
+.ess ul{grid-column:1/-1;margin:0;padding-inline-start:18px}
+.tip{background:light-dark(#fff8d6,#2b2508);border-left:6px solid var(--y);padding:14px 18px;margin-top:16px}
+.tip b:first-child{font:500 16px Oswald,sans-serif;display:block;color:light-dark(#5c4a00,#ffd100)}
+.tip .lb{font-size:12px;color:var(--mut)}
+.ex{font:15px/1.6 "Open Sans";background:var(--bg);border:1px dashed var(--line);padding:12px 14px;margin:8px 0 0;font-style:italic}
+dl.glo{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin:0}
+dl.glo div{background:var(--card);box-shadow:0 1px 3px #0002;padding:14px 16px;border-top:2px solid var(--navy)}
+dl.glo dt{font:500 19px Oswald,sans-serif;color:var(--hd)}dl.glo dd{margin:4px 0 0;color:var(--mut)}
+.ladder{display:flex;flex-direction:column;gap:4px;align-items:center;margin:18px 0}
+.ladder div{background:var(--navy);color:#fff;text-align:center;padding:7px 10px;font:500 15px Oswald,sans-serif;transition:transform .3s}
+.ladder div:hover{transform:scale(1.04)}
+.ladder div.me{background:var(--y);color:#00224c;box-shadow:0 0 0 3px var(--navy)}
+</style>
+</head>
+<body>
+<div id="prog"></div><button id="up" aria-label="Volver arriba">▲</button>
+
+<style>
+.top{background:var(--navy);color:#fff}
+.top-in{max-width:1240px;margin:0 auto;padding:16px 20px 0;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between}
+.logo{font:900 clamp(44px,7vw,64px)/1 "Roboto Slab",Georgia,serif;letter-spacing:-1px;color:#fff;text-decoration:none;padding-bottom:16px}
+.logo sup{font:700 11px "Open Sans";margin-left:2px}
+.util{display:flex;gap:16px;align-items:center;font-size:14px;flex-wrap:wrap}
+.util span{display:flex;gap:6px;align-items:center}.util svg{color:var(--y)}
+.util .pill{background:#fff;color:var(--navy);padding:5px 12px;font-weight:600}
+.right{display:flex;flex-direction:column;gap:14px;align-items:flex-end;flex:1 1 520px}
+nav.toc{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #ffffff55;max-width:100%}
+nav.toc a{flex:none;color:#fff;text-decoration:none;font:500 16px Oswald,sans-serif;padding:12px 14px}
+nav.toc a:hover,nav.toc a:focus-visible,nav.toc a.on{background:#fff;color:var(--navy);outline:none}
+.bar{height:5px;background:var(--y);max-width:1240px;margin:0 auto}
+@media(max-width:760px){.right{align-items:stretch}.logo{padding-bottom:0}}
+.hero{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);background:var(--navy);color:#fff}
+.hero>div{padding:48px 40px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.hero h1{font-size:clamp(32px,4.5vw,46px);color:#fff}
+.hero p{margin:0;opacity:.9;max-width:460px;font-size:15px}
+.btn{align-self:flex-start;background:var(--y);color:var(--navy);text-decoration:none;font:600 16px "Open Sans";padding:10px 48px;border-radius:999px}
+.btn:hover,.btn:focus-visible{background:#fff;outline:none}
+.art{background:linear-gradient(135deg,#0d3a75,#00224c 70%);position:relative;min-height:380px;display:grid;place-items:center;overflow:hidden}
+.art .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12) translate(-2%,-1%)}}
+.art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#00224ccc,transparent 35%)}
+.art svg.badge{position:absolute;left:18px;top:18px;z-index:2;width:clamp(70px,14%,110px);animation:float 6s ease-in-out infinite;filter:drop-shadow(0 18px 30px #0008)}
+.art .shine{animation:sweep 4.5s 1s ease-in-out infinite}
+.art .star{transform-origin:100px 106px;animation:pop 1s .4s both}
+.hero>div>*{animation:slidein .8s both}.hero>div>*:nth-child(2){animation-delay:.15s}.hero>div>*:nth-child(3){animation-delay:.3s}
+.art .quote .cur{animation:blink 1s steps(1) infinite;color:var(--y)}
+.art .dots{position:absolute;top:16px;right:20px;display:flex;gap:8px}.art .dots i{width:10px;height:10px;border-radius:50%;background:#fff}.art .dots i:first-child{background:var(--y)}
+.art .quote{z-index:2;position:absolute;left:0;right:0;bottom:0;padding:14px 20px;background:#0009;font:italic 15px "Open Sans";text-align:center}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero>div{padding:32px 20px}.art{min-height:260px}}
+</style>
+<header class="top">
+ <div class="top-in">
+  <button id="burger" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i><i></i></button>
+  <a class="logo" href="#" aria-label="BDI inicio">BDI<sup>®</sup></a>
+  <div class="right">
+   <div class="util"><span class="pill">Manual de bolsillo</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z"/></svg>Rojo 1: oficial herido</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Complejo Metropolitano Oriente</span></div>
+  </div>
+ </div>
+</header>
+<div class="bar"></div>
+<div class="layout">
+<aside id="side" aria-label="Menú del manual">
+ <div class="side-in">
+  <div class="side-hd"><b>Índice del manual</b><button id="sideX" aria-label="Cerrar menú">✕</button></div>
+  <input id="sideQ" type="search" placeholder="Buscar en el menú…" aria-label="Buscar en el menú">
+  <div class="pf"><b>Mi perfil</b>
+   <select id="pfR" aria-label="Tu grado"></select>
+   <select id="pfB" aria-label="Tu brigada"></select>
+   <small id="pfMsg"></small>
+  </div>
+  <nav id="sideNav"></nav>
+  <div class="side-ft">«Investigar para detener, y no detener para investigar.»</div>
+ </div>
+</aside>
+<div id="veil"></div>
+<main>
+<div style="padding:0 20px"><div class="hero">
+ <div>
+  <h1>Manual del funcionario de la Brigada de Investigaciones</h1>
+  <p>Radio, jerarquía, criminalística, base legal y procedimientos policiales, ordenados para consultarlos rápido en servicio. Uso exclusivo de miembros de la BDI.</p>
+  <a class="btn" href="#radio">Ver códigos</a>
+ </div>
+ <div class="art">
+  <img class="ph" src="escena.jpg" alt="Equipo BDI trabajando un sitio del suceso de noche: detective con carpeta junto al vehículo institucional y perito con traje blanco junto a la evidencia, bajo un toldo BDI">
+  <div class="dots" style="z-index:2"><i></i><i></i><i></i></div>
+  <svg class="badge" viewBox="0 0 200 220" role="img" aria-label="Placa de la BDI">
+   <defs><clipPath id="sh"><path d="M100 6 L186 40 L178 130 Q160 186 100 214 Q40 186 22 130 L14 40 Z"/></clipPath></defs>
+   <path d="M100 6 L186 40 L178 130 Q160 186 100 214 Q40 186 22 130 L14 40 Z" fill="#ffd100"/>
+   <path d="M100 20 L172 49 L165 127 Q150 173 100 197 Q50 173 35 127 L28 49 Z" fill="#00224c"/>
+   <circle cx="100" cy="106" r="46" fill="none" stroke="#ffd100" stroke-width="4"/>
+   <path class="star" d="M100 70 L109 96 L137 96 L115 112 L123 139 L100 123 L77 139 L85 112 L63 96 L91 96 Z" fill="#fff"/>
+   <text x="100" y="56" text-anchor="middle" fill="#fff" font-family="Roboto Slab" font-weight="900" font-size="22">BDI</text>
+   <text x="100" y="170" text-anchor="middle" fill="#ffd100" font-family="Oswald" font-weight="500" font-size="9">INVESTIGACIONES</text>
+   <g clip-path="url(#sh)"><rect class="shine" x="0" y="0" width="50" height="220" fill="#fff" opacity=".35"/></g>
+  </svg>
+  <div class="quote"><span id="tw">«Investigar para detener, y no detener para investigar.»</span><span class="cur">|</span></div>
+ </div>
+</div></div>
+
+<section id="normativas">
+ <h2>1. Normativas <span>y plantillas</span></h2>
+ <div class="ess"><b class="t">LO ESENCIAL</b><ul><li>Toda investigación vive en una <b>cartilla investigativa</b>.</li><li>Todo indicio levantado lleva su <b>N.U.E.</b>.</li><li>Una orden de detención se usa solo cuando está <b>autorizada</b>, y se publica en los medios oficiales.</li></ul></div>
+ <div class="grid">
+  <div class="card"><b>Cartilla de investigación</b><p>Registro cronológico de cada investigación.</p></div>
+  <div class="card"><b>Plantilla N.U.E.</b><p>Número Único de Evidencia para cada indicio.</p></div>
+  <div class="card"><b>Orden de detención</b><p>Formato oficial para órdenes autorizadas.</p></div>
+ </div>
+ <h3>¿Cuándo uso cada plantilla?</h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>Plantilla</th><th>Cuándo</th><th>Qué contiene</th></tr></thead><tbody>
+  <tr><td><b>Cartilla de investigación</b></td><td>Al abrir una investigación, y se actualiza con cada avance.</td><td>Avances en orden cronológico, indicios, evidencias, medios de prueba, peritajes e inteligencia.</td></tr>
+  <tr><td><b>N.U.E.</b></td><td>Por cada indicio encontrado en un sitio del suceso.</td><td>Registro con el formato establecido; luego se peritea y se almacena.</td></tr>
+  <tr><td><b>Orden de detención</b></td><td>Cuando se autoriza la detención de una persona.</td><td>Formato adjunto; se publica en medios de la BDI y de la Policía Nacional.</td></tr>
+ </tbody></table></div>
+ <h3>Uso de los manuales</h3>
+ <p style="color:var(--mut);margin-top:0">Las plantillas están enlazadas en el manual original. Todos los manuales y protocolos son de uso exclusivo de la BDI: compartirlos con terceros puede traer consecuencias legales y sanción OOC.</p>
+</section>
+
+<style>
+.units{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.unit{display:flex;gap:14px;align-items:center;background:var(--card);box-shadow:0 1px 3px #0002;padding:14px 16px}
+.unit.mine{background:var(--y);color:#00224c;box-shadow:0 0 0 3px var(--navy);animation:pop .6s}.unit.mine em{display:block;font:500 14px Oswald,sans-serif;font-style:normal}
+.unit abbr{flex:none;width:80px;text-align:center;background:var(--navy);color:#fff;border-bottom:3px solid var(--y);padding:8px 0;font:500 17px Oswald,sans-serif;text-decoration:none}
+</style>
+<section id="unidades">
+ <h2>2. Unidades <span>de la BDI</span></h2>
+ <p style="margin:-6px 0 16px;color:var(--mut)">Complejo Policial Metropolitano Oriente</p>
+ <div class="ess"><b class="t">LO ESENCIAL</b><ul><li>La BDI trabaja por <b>brigadas especializadas</b>, todas en el Complejo Policial Metropolitano Oriente.</li><li>Cada caso se trabaja en la brigada que corresponde a su tipo de delito.</li></ul></div>
+ <div class="units" id="units"></div>
+ <p style="font-size:13px;color:var(--mut);margin-top:10px">Las descripciones de cada brigada son orientativas, según su nombre.</p>
+ <div class="tip"><b>Tip para el rol</b>Antes de tomar un caso, piensa a qué brigada pertenece: un robo va a BIRO, una muerte a BH y droga o bandas a BRIANCO. Si es de alto riesgo, pide apoyo de la BRTM.<div class="lb">Sugerencia práctica, no es norma del manual.</div></div>
+</section>
+
+<style>
+#radio{background:var(--navy);color:#fff;max-width:none}
+#radio>div{max-width:1240px;margin:0 auto}
+#radio h3,#radio h2{color:#fff}
+.alpha{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
+.alpha div{background:#0c3264;padding:10px 12px;font-weight:600}
+.alpha span{color:var(--y);font:500 20px Oswald,sans-serif;margin-right:8px}
+.search{width:100%;max-width:420px;font-size:16px;padding:12px 20px;border-radius:999px;border:2px solid #2a4f85;background:#0c3264;color:#fff;margin:8px 0 14px}
+.search:focus{outline:none;border-color:var(--y)}
+.codes{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.codes div{display:flex;gap:12px;align-items:baseline;background:#0c3264;padding:10px 12px}
+.codes code{flex:none;min-width:58px;font:500 17px Oswald,sans-serif;color:var(--y)}
+.codes .hot{background:var(--red)}.codes .hot code{color:#fff}
+#radio .lead{opacity:.85;max-width:700px}
+</style>
+<section id="radio"><div>
+ <h2 style="border-color:var(--y)">3. Uso <span>radial</span></h2>
+ <p class="lead">No usamos códigos radiales tipo 10-x. Sí usamos el alfabeto radiofónico para deletrear puntos, además de claves Q y códigos numéricos.</p>
+ <h3>Alfabeto radiofónico institucional</h3>
+ <div class="alpha" id="alpha"></div>
+ <div class="tool" style="background:#0c3264;color:#fff">
+  <h4 style="color:#fff">Deletreador radial</h4>
+  <p class="sub" style="color:#cbd6e6">Escribe una patente, apellido o sigla y te la deletreo con el alfabeto institucional.</p>
+  <input class="f" id="spellIn" placeholder="Ej: HKTR42 o Muñoz" maxlength="30" style="background:#00224c;color:#fff;border-color:#2a4f85">
+  <div id="spellOut" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;min-height:44px"></div>
+ </div>
+ <h3>Claves Q y códigos numéricos</h3>
+ <input class="search" id="q" type="search" placeholder="Buscar código o significado (ej. detenido, 707)" aria-label="Buscar código">
+ <div class="codes" id="codes"></div>
+ <h3>Ejemplos de comunicados</h3>
+ <div class="grid" id="radioEx"></div>
+ <p style="font-size:13px;color:#cbd6e6;margin-top:10px">Ejemplos armados con los códigos del manual, solo para practicar.</p>
+ <div class="tool" id="quiz" style="background:#0c3264;color:#fff">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center">
+   <h4 style="color:#fff;margin:0">Práctica de códigos</h4>
+   <div style="font:500 18px Oswald,sans-serif">Puntaje <span id="qs" style="color:var(--y)">0</span> · Racha <span id="qr" style="color:var(--y)">0</span> 🔥</div>
+  </div>
+  <p class="sub" style="color:#cbd6e6;margin-top:6px">¿Qué significa este código? Elige la respuesta correcta.</p>
+  <div id="qcode" style="font:600 clamp(48px,9vw,80px)/1 Oswald,sans-serif;color:var(--y);text-align:center;margin:10px 0 18px"></div>
+  <div id="qopts" style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))"></div>
+  <p id="qmsg" style="text-align:center;min-height:26px;margin:14px 0 0;font-weight:700"></p>
+ </div>
+ <style>.opt{font:600 15px "Open Sans";text-align:left;padding:14px 16px;border:2px solid #2a4f85;background:#00224c;color:#fff;border-radius:10px;cursor:pointer;min-height:52px;transition:.2s}.opt:hover{border-color:var(--y)}.opt.ok{background:#1b7a3e;border-color:#3ddc84;animation:pop .4s}.opt.bad{background:#8b1d16;border-color:#ff6b5e;animation:shake .4s}</style>
+</div></section>
+
+<style>
+.ranks{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.rank h3{margin:0 0 10px;font-size:22px}
+.rank li{list-style:none;display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:6px 0;margin:0}
+.rank ul{padding:0}.rank li span{font:500 15px Oswald,sans-serif;color:var(--mut)}
+.rank li.me{background:var(--y);color:#00224c;font-weight:700;padding-inline:8px;margin-inline:-8px}.rank li.me span{color:#00224c}
+</style>
+<section id="jerarquia">
+ <h2>4. Jerarquía <span>institucional</span></h2>
+ <p style="margin:-6px 0 16px;color:var(--mut)">De mayor a menor rango.</p>
+ <div class="ess"><b class="t">LO ESENCIAL</b><ul><li>Hay 4 escalafones: <b>Alto mando, Oficial en jefe, Oficial y Agente policial</b>.</li><li id="myRank">Elige tu grado en <b>Mi perfil</b> (menú lateral) y te marcamos dónde estás en la escala.</li><li>Lo que no esté en el manual se consulta con la superioridad.</li></ul></div>
+ <div class="ranks" id="ranks"></div>
+ <h3>Escalera de grados</h3>
+ <div class="ladder" id="ladder"></div>
+ <div class="tip"><b>Tip para el rol</b>Al dirigirte a alguien por radio o en persona, usa su grado y su apellido (por ejemplo, "Comisario Soto") y respeta la cadena de mando.<div class="lb">Sugerencia práctica, no es norma del manual.</div></div>
+</section>
+
+<style>
+.arms{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.arm .k{display:inline-block;font:600 13px "Open Sans";padding:4px 14px;border-radius:999px;background:var(--navy);color:#fff;margin-top:12px}
+</style>
+<section id="armamento">
+ <h2>5. <span>Armamento</span></h2>
+ <div class="ess"><b class="t">LO ESENCIAL</b><ul><li>La <b>Glock</b> es el arma reglamentaria de uso diario.</li><li>Las armas largas se reservan para riesgo medio o alto.</li><li>Toda arma de fuego es letal: se usa solo bajo las reglas de uso de la fuerza (sección 9.3).</li></ul></div>
+ <div class="arms" id="arms"></div>
+ <h3>Cuándo corresponde cada arma</h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>Arma</th><th>Tipo</th><th>Situación</th><th>Recuerda</th></tr></thead><tbody>
+  <tr><td><b>Glock</b></td><td>Corta, semiautomática</td><td>Servicio diario, protección y reducción de sospechosos hostiles</td><td>Nunca para intimidar</td></tr>
+  <tr><td><b>Escopeta</b></td><td>Larga, semiautomática</td><td>Situaciones de mayor calibre y alto riesgo</td><td>Cuida a civiles y terceros</td></tr>
+  <tr><td><b>Subfusil SAF</b></td><td>Larga, letal</td><td>Situaciones de medio calibre</td><td>Cesa cuando la amenaza termina</td></tr>
+  <tr><td><b>Fusil Galil</b></td><td>Larga, letal</td><td>Fusil de uso letal</td><td>Todo disparo se informa</td></tr>
+ </tbody></table></div>
+</section>
+
+<style>
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.flow span{background:var(--navy);color:#fff;padding:8px 16px;font:500 16px Oswald,sans-serif}
+.flow i{color:var(--navy);font-style:normal;font-weight:800}:root[data-theme=dark] .flow i{color:var(--y)}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:14px;box-shadow:0 1px 3px #0002}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--navy);color:#fff;font:500 16px Oswald,sans-serif;border-bottom:3px solid var(--y)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.stack tr{border-bottom:1px solid var(--line);padding-inline:12px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<section id="criminalistica">
+ <h2>6. <span>Criminalística</span></h2>
+ <div class="ess"><b class="t">LO ESENCIAL</b><ul><li><b>Locard:</b> todo contacto deja rastro.</li><li><b>Nada se mueve sin fijarlo antes</b> (foto, croquis, descripción).</li><li>Indicio → peritaje → evidencia → juicio → medio de prueba.</li><li>La vida va antes que la evidencia, y siempre con EPP.</li></ul></div>
+ <div class="grid">
+  <div class="card"><b>¿Qué es?</b><p>Disciplina científica, auxiliar del Derecho Penal, que estudia e interpreta los indicios materiales de un presunto delito.</p></div>
+  <div class="card"><b>Objetos de estudio</b><p>El delito, el delincuente y la evidencia.</p></div>
+  <div class="card"><b>Objetivos</b><p><b>Formal:</b> entregar verdades técnicas a la justicia. <b>General:</b> demostrar el hecho, reconstruirlo e identificar víctima y autores. <b>Material:</b> reconocer, recolectar y estudiar indicios.</p></div>
+  <div class="card"><b>Tipos</b><p><b>De campo:</b> observar, fijar, proteger y conservar indicios en el SS. <b>De laboratorio:</b> analizarlos e identificarlos.</p></div>
+ </div>
+
+ <h3>Principios</h3>
+ <div class="grid" id="princ"></div>
+
+ <h3>Reglas de oro</h3>
+ <div class="grid">
+  <div class="card"><ol><li>No concurrir al SS con ideas preconcebidas.</li><li>Intervenir el mínimo de personas por etapa.</li><li>No apresurarse durante el trabajo.</li><li><b>Nada se mueve ni se toca sin fijarlo antes.</b></li></ol></div>
+  <div class="card"><b>Observación vs. inspección ocular</b><p><b>Observación:</b> percibir con los sentidos y conocimiento técnico lo que interesa en el SS. <b>Inspección ocular:</b> examen técnico, metódico y detallado para localizar, documentar e interpretar indicios.</p></div>
+ </div>
+
+ <h3>Normas en el sitio del suceso (SS)</h3>
+ <div class="card"><ol style="columns:2 220px"><li>Proteger la vida y prestar auxilio</li><li>Preservar el SS</li><li>No alterar ni mover indicios</li><li>Observar antes de actuar</li><li>Documentar todo</li><li>Utilizar EPP</li><li>Mantener la cadena de custodia</li><li>Actuar conforme a protocolos</li></ol></div>
+
+ <h3>Tipos de SS y ramificaciones</h3>
+ <div class="grid">
+  <div class="card"><b>Abierto</b><p>Al aire libre, expuesto a viento, lluvia, animales y tránsito. Ej: calle o plaza. Requiere protección rápida.</p></div>
+  <div class="card"><b>Cerrado</b><p>Delimitado por estructuras. Ej: casa u oficina. Facilita el control de accesos.</p></div>
+  <div class="card"><b>Mixto</b><p>Combina ambos. Ej: vivienda con patio. Se procesa de forma integral.</p></div>
+ </div>
+ <div class="card" style="margin-top:16px"><b>Ramificaciones</b><p>Lugares ligados al delito fuera del escenario principal: ruta de acceso, ruta de escape, vehículo vinculado, lugar de abandono, lugar de ocultamiento, lugar de hallazgo y lugar de enlace.</p></div>
+
+ <h3>Indicio, evidencia y medio de prueba</h3>
+ <div class="flow"><span>Sitio del suceso</span><i>→</i><span>Indicio</span><i>→</i><span>Análisis pericial</span><i>→</i><span>Evidencia</span><i>→</i><span>Juicio oral</span><i>→</i><span>Medio de prueba</span></div>
+ <div class="grid" style="margin-top:12px">
+  <div class="card"><b>Indicio</b><p>Material perceptible relacionado con el hecho, encontrado en el SS antes de analizarse. <b>Identificadores</b> (identifican personas, objetos o lugares por cotejo) o <b>reconstructores</b> (explican dinámica y secuencia).</p></div>
+  <div class="card"><b>Evidencia</b><p>El indicio una vez analizado científica o técnicamente. <b>De clase:</b> origen no preciso (tierra, fibras, cabellos). <b>Individual:</b> fuente única (huella, manuscrito, proyectil).</p></div>
+  <div class="card"><b>Medio de prueba</b><p>La evidencia presentada en la audiencia de preparación del juicio oral; el Juez de Garantía decide si la acepta.</p></div>
+ </div>
+
+ <h3>Riesgos y bioseguridad</h3>
+ <div class="grid">
+  <div class="card"><b>Biológicos</b><p>Sangre, fluidos, tejidos, cadáveres, agujas y cortopunzantes.</p></div>
+  <div class="card"><b>Químicos</b><p>Combustibles, solventes, ácidos, corrosivos, drogas sintéticas, tóxicos.</p></div>
+  <div class="card"><b>Físicos</b><p>Vidrios, punzantes, derrumbes, incendios, electricidad, explosiones, superficies inestables.</p></div>
+  <div class="card"><b>Principios de bioseguridad</b><p><b>Universalidad</b> (todo SS está contaminado), <b>barreras</b> (EPP), <b>eliminación</b> correcta de desechables y <b>autocuidado</b>.</p></div>
+ </div>
+
+ <h3>Etapas del trabajo</h3>
+ <div class="grid">
+  <div class="card"><b>Antes de concurrir</b><p>Comunicación → verificación → preparativos → coordinación.</p></div>
+  <div class="card"><b>En el SS</b><ol><li>1ª inspección ocular externa</li><li>1ª inspección ocular interna</li><li>2ª inspección ocular interna</li><li>2ª inspección ocular externa</li><li>Rastreo de evidencias</li><li>Fijación</li><li>Levantamiento, embalaje y rotulado</li><li>Cadena de custodia</li><li>Reunión final del equipo</li></ol></div>
+  <div class="card"><b>Manejo de evidencias</b><ol><li><b>Fijación:</b> fotos, planimetría, croquis, descripción.</li><li><b>Levantamiento:</b> recolección técnica.</li><li><b>Embalaje:</b> envases que eviten contaminación o pérdida.</li><li><b>Cadena de custodia:</b> registro de todos los que la reciben, trasladan, almacenan o analizan.</li></ol></div>
+ </div>
+
+ <h3>Métodos de rastreo</h3>
+ <div class="tool" style="margin-top:0;margin-bottom:18px">
+  <div id="mtabs" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px"></div>
+  <div style="display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:center">
+   <svg id="msvg" viewBox="0 0 300 200" style="width:100%;background:var(--bg);border:2px dashed var(--line)"></svg>
+   <div id="minfo"></div>
+  </div>
+ </div>
+ <style>#mtabs .b{background:var(--chip);color:var(--ink)}#mtabs .b.on{background:var(--navy);color:#fff;box-shadow:inset 0 -4px 0 var(--y)}.trace{fill:none;stroke:#e0a800;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3.2s ease forwards}@keyframes draw{to{stroke-dashoffset:0}}.zone{fill:var(--navy);opacity:0;animation:pop .5s forwards}.zn{opacity:0;animation:pop .5s forwards;transform-box:fill-box;transform-origin:center}</style>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Método</th><th>Qué es</th><th>Cuándo</th><th>Ventajas</th><th>Limitaciones</th></tr></thead>
+  <tbody id="rastreo"></tbody>
+ </table></div>
+ <h3>Checklist de llegada al SS</h3>
+ <ol class="steps"><li><span>Comunicar, verificar y coordinar antes de salir.</span></li><li><span>Proteger la vida y prestar auxilio.</span></li><li><span>Ponerse EPP y aislar el perímetro.</span></li><li><span>Observar antes de actuar; primera inspección externa e interna.</span></li><li><span>Elegir un método de rastreo y buscar evidencias.</span></li><li><span>Fijar, levantar, embalar y rotular cada evidencia con su N.U.E.</span></li><li><span>Registrar la cadena de custodia.</span></li><li><span>Reunión final del equipo e informe.</span></li></ol>
+ <p style="color:var(--mut);font-size:14px">Ningún método es superior: se elige el más eficiente según el procedimiento.</p>
+</section>
+
+<section id="legal">
+ <h2>7. Regulaciones <span>legales</span></h2>
+ <div class="ess"><b class="t">LO ESENCIAL</b><ul><li><b>Art. 83:</b> lo que puedes hacer sin esperar al fiscal.</li><li><b>Art. 130:</b> cuándo hay flagrancia y puedes detener.</li><li><b>Art. 181:</b> la investigación asegura todo lo que pruebe el hecho.</li></ul></div>
+ <div class="grid">
+  <div class="card"><b>Art. 83 C.P.P.</b><p>Sin instrucción del Ministerio Público, la policía puede:</p><ol style="margin-top:8px"><li>Prestar auxilio a la víctima</li><li>Detener en caso de flagrancia</li><li>Resguardar el SS</li><li>Identificar testigos y tomar declaraciones voluntarias</li><li>Recibir denuncias</li><li>Otras actuaciones que dispongan las leyes</li></ol></div>
+  <div class="card"><b>Art. 130 C.P.P. — Flagrancia</b><ol style="margin-top:8px"><li>Quien está cometiendo el delito</li><li>Quien acaba de cometerlo</li><li>Quien huye y es señalado por el ofendido u otra persona</li><li>Quien, en tiempo inmediato, tiene objetos o señales del delito</li><li>Quien es señalado por víctimas o testigos en tiempo inmediato</li><li>Quien aparece en un registro audiovisual cometiendo el delito, en tiempo inmediato</li></ol></div>
+  <div class="card"><b>Art. 181 C.P.P.</b><p>La investigación consigna y asegura todo lo que sirva para comprobar el hecho e identificar a los partícipes: estado de personas, cosas y lugares, testigos y sus declaraciones.</p></div>
+ </div>
+ <h3>En simple: cuándo invocar cada artículo</h3>
+ <div class="grid">
+  <div class="card"><b>Llegas primero a un SS</b><p>Art. 83: auxilias a la víctima, resguardas el lugar e identificas testigos, sin esperar instrucciones.</p><p class="ex">«Actuando conforme al Art. 83 del C.P.P., se resguardó el sitio del suceso…»</p></div>
+  <div class="card"><b>Ves el delito o lo pillas recién</b><p>Art. 130: es flagrancia, así que puedes detener sin orden judicial.</p><p class="ex">«Se procede a la detención en situación de flagrancia, Art. 130 del C.P.P.»</p></div>
+  <div class="card"><b>Estás armando el caso</b><p>Art. 181: registras el estado del lugar, las personas, las cosas y las declaraciones en la cartilla.</p><p class="ex">«Conforme al Art. 181, se consignan las siguientes diligencias…»</p></div>
+ </div>
+ <p style="font-size:13px;color:var(--mut)">Frases de ejemplo para informes, no son texto oficial.</p>
+</section>
+
+<section id="papeleo">
+ <h2>8. Burocracia, <span>papeleo e informes</span></h2>
+ <div class="ess"><b class="t">LO ESENCIAL</b><ul><li><b>Jamás se destruyen evidencias.</b></li><li>El registro de detención se escribe en <b>primera persona</b>.</li><li>Si el arresto viene de una investigación, se enlaza la cartilla. En flagrancia no aplica.</li></ul></div>
+ <div class="grid">
+  <div class="card"><b>Cartilla investigativa</b><p>Registro cronológico de avances, indicios, evidencias, medios de prueba y cada análisis pericial o de inteligencia.</p></div>
+  <div class="card"><b>Orden de detención</b><p>Una vez autorizada, se añade al formato adjunto y se publica en los medios oficiales de la BDI y de la Policía Nacional de Chile.</p></div>
+  <div class="card"><b>N.U.E.</b><p>Todo indicio del SS se registra en su cartilla N.U.E., se peritea para volverse evidencia y se almacena en instalaciones policiales. <b>Jamás se destruyen evidencias.</b></p></div>
+  <div class="card"><b>Registro de detención</b><p>Tras cada arresto, con todos los detalles en <b>primera persona</b>. Si viene de una investigación, se adjunta el link de la cartilla. En flagrancia no aplica.</p></div>
+ </div>
+ <h3>Flujo del papeleo en una investigación</h3>
+ <div class="flow"><span>Abrir cartilla</span><i>→</i><span>N.U.E. por indicio</span><i>→</i><span>Peritaje</span><i>→</i><span>Orden de detención autorizada</span><i>→</i><span>Publicar orden</span><i>→</i><span>Detención</span><i>→</i><span>Registro + link a cartilla</span></div>
+ <h3>Ejemplo de registro de detención</h3>
+ <div class="card"><p class="ex" style="margin:0">«Siendo aproximadamente las 23:40 horas, me encontraba en patrullaje junto al Detective Rojas cuando observé a un individuo forzando la puerta de un vehículo. Me identifiqué como funcionario de la BDI, le informé el motivo de su detención y procedí a esposarlo. Al revisar sus pertenencias encontré una herramienta de palanca y un teléfono que no le pertenecía. Le informé sus derechos y fue trasladado al cuartel, donde se le tomaron huellas y una muestra de ADN.»</div>
+ <p style="font-size:13px;color:var(--mut)">Ejemplo inventado para practicar el formato en primera persona.</p>
+</section>
+
+<style>
+.steps{counter-reset:s;display:grid;gap:8px;padding:0}.steps li{cursor:pointer;transition:background .25s,transform .2s}.steps li:hover{transform:translateX(4px)}.steps li.done{background:light-dark(#e9f7ee,#123524)}.steps li.done span{text-decoration:line-through;opacity:.6}.steps li.done::before{content:'✓';background:#1b7a3e;color:#fff;animation:pop .35s}.sp{height:8px;background:var(--chip);border-radius:9px;overflow:hidden;margin-top:8px}.sp i{display:block;height:100%;width:0;background:var(--y);transition:width .4s}.spt{font-size:13px;color:var(--mut);margin-top:4px}
+.steps li{list-style:none;counter-increment:s;display:flex;gap:12px;align-items:flex-start;background:var(--card);box-shadow:0 1px 3px #0002;padding:10px 14px;margin:0}
+.steps li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--y);color:#00224c;display:grid;place-items:center;font:500 16px Oswald,sans-serif}
+.lvl{display:grid;gap:6px}
+.lvl div{display:flex;align-items:center;gap:12px;padding:10px 14px;color:#fff;font-weight:600;cursor:pointer;transition:transform .3s,opacity .3s,box-shadow .3s;opacity:.55}.lvl div.on{opacity:1;transform:translateX(10px);box-shadow:-6px 0 0 var(--y)}
+.lvl b{font-family:Oswald,sans-serif;font-weight:500;flex:none;font-size:17px}
+.radio-ex{background:var(--navy);color:#fff;padding:16px 20px;font-style:italic;border-left:8px solid var(--y)}
+.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+</style>
+<section id="procedimientos">
+ <h2>9. Procedimientos <span>policiales (PROCEPOL)</span></h2>
+ <div class="ess"><b class="t">LO ESENCIAL</b><ul><li>Toda actuación necesita <b>justificación</b>: la placa no da facultades ilimitadas.</li><li>Se detiene por orden judicial, flagrancia o persecución inmediata. <b>Nunca por sospecha.</b></li><li>La fuerza es siempre <b>proporcional</b>, y todo disparo se informa.</li><li>Una persecución se corta si pone en más riesgo a terceros.</li></ul></div>
+
+ <h3>9.1 Principios de todo funcionario</h3>
+ <div class="grid" id="procp"></div>
+ <p style="color:var(--mut)">La identificación policial no otorga facultades ilimitadas: todo procedimiento debe tener justificación.</p>
+
+ <h3>9.2 Detenciones y arrestos</h3>
+ <div class="two">
+  <div>
+   <div class="scroll"><table class="stack"><thead><tr><th>Cuándo se detiene</th><th>Ejemplo</th></tr></thead><tbody>
+    <tr><td>Orden judicial</td><td>La persona tiene una orden de detención vigente.</td></tr>
+    <tr><td>Delito flagrante</td><td>Se sorprende a alguien cometiendo un robo.</td></tr>
+    <tr><td>Persecución inmediata</td><td>Se persigue tras el delito y se cumplen las condiciones de flagrancia.</td></tr>
+   </tbody></table></div>
+   <p style="color:var(--mut)">Nunca por simples sospechas, conflictos personales o por negarse a colaborar sin fundamento legal. Detener no significa que la persona sea culpable.</p>
+   <div class="card"><b>Derechos del detenido</b><ul><li>Conocer el motivo de su detención</li><li>Guardar silencio</li><li>No ser agredido, amenazado ni maltratado</li><li>Asistencia jurídica</li><li>Atención médica si la necesita</li><li>Conocer los delitos que se le atribuyen</li></ul></div>
+  </div>
+  <div>
+   <b>Procedimiento paso a paso</b>
+   <ol class="steps" style="margin-top:10px">
+    <li><span><b>Identificarse</b> como integrante de la BDI.</span></li>
+    <li><span><b>Informar el motivo</b> de la detención.</span></li>
+    <li><span><b>Controlar al individuo:</b> manos visibles, seguir instrucciones.</span></li>
+    <li><span><b>Esposar</b> cuando corresponda.</span></li>
+    <li><span><b>Revisar</b> pertenencias y retirar ilícitos o posibles armas.</span></li>
+    <li><span><b>Informar sus derechos.</b></span></li>
+    <li><span><b>Trasladar</b> a dependencias policiales.</span></li>
+    <li><span><b>Registrar</b> procedimiento y especies, con huellas y ADN por saliva.</span></li>
+   </ol>
+  </div>
+ </div>
+ <div class="card" style="margin-top:16px"><b>Registros personales</b><p><b>De seguridad:</b> buscar armas u objetos peligrosos. <b>Investigativo:</b> buscar elementos del delito. La detención no autoriza a revisar automáticamente cualquier propiedad. Fundamento: arts. 125, 127, 129, 130, 93 y 94 del CPP.</p></div>
+
+ <h3>9.3 Uso de la fuerza</h3>
+ <p>Siempre justificado y proporcional; nunca como castigo, amenaza o intimidación. Los niveles son orientativos: no hay que recorrerlos todos antes de intervenir.</p>
+ <div class="tool" style="margin-top:0">
+  <h4>Escala de intervención</h4>
+  <p class="sub">Mueve el control o toca un nivel para ver cuándo corresponde.</p>
+  <input type="range" id="fr" min="1" max="5" value="1" step="1" aria-label="Nivel de fuerza" style="width:100%;accent-color:#00224c;height:44px">
+  <div id="fcard" style="color:#fff;padding:20px;border-radius:10px;margin:8px 0 14px;transition:background .4s"></div>
+  <div class="lvl" id="lvl"></div>
+ </div>
+ <div class="two" style="margin-top:16px">
+  <div class="card"><b>Armas de fuego</b><ol><li>No disparar solo porque la persona huye.</li><li>No usar el arma para intimidar o amenazar.</li><li>Evitar poner en peligro a civiles.</li><li>Solo ante situaciones de esa gravedad.</li><li>Cesar cuando la amenaza termina.</li><li>Informar obligatoriamente todo disparo.</li></ol></div>
+  <div class="card"><b>Después de usar la fuerza</b><ul><li>Verificar el estado de los involucrados</li><li>Prestar primeros auxilios</li><li>Solicitar asistencia médica si corresponde</li><li>Informar a superiores y explicar los motivos</li><li>Registrar el procedimiento</li></ul><p>Fundamento: Ley N.º 21.849 y art. 10 del Código Penal.</p></div>
+ </div>
+
+ <h3>9.4 Persecuciones</h3>
+ <div class="two">
+  <div>
+   <div class="scroll"><table class="stack"><thead><tr><th>Tipo</th><th>Descripción</th></tr></thead><tbody>
+    <tr><td>Vehicular</td><td>El sospechoso escapa en un vehículo.</td></tr>
+    <tr><td>Infantería</td><td>El sospechoso escapa corriendo.</td></tr>
+    <tr><td>Alto riesgo</td><td>Hay armas, agresiones o peligro para civiles.</td></tr>
+   </tbody></table></div>
+   <p><b>Al iniciar:</b> motivo legítimo, avisar a central por radio, indicar motivo, dar características del sospechoso o vehículo y pedir apoyo si hace falta.</p>
+   <p class="radio-ex">«CIPOL, carro PROCEPOL Las Condes inicia persecución vehicular a un sedán negro, cuyo conductor evade un control policial. Se desplaza en dirección norte. Solicito apoyo de unidades disponibles».</p>
+  </div>
+  <div class="card"><b>Durante</b><p>Comunicación radial constante, informar cambios de dirección, evitar maniobras peligrosas, cuidar peatones, coordinar con apoyo y seguir a la central.</p>
+   <b style="display:block;margin-top:14px">Cuándo cortar</b><p>Si el riesgo para terceros es excesivo o mayor que el objetivo policial. Si se pierde al sospechoso, se sigue con los antecedentes disponibles.</p>
+   <b style="display:block;margin-top:14px">Al interceptar</b><p>Asegurar el lugar → identificar involucrados → verificar lesionados → detener si corresponde → documentar.</p></div>
+ </div>
+
+ <div class="tool">
+  <h4>Generador de comunicado de persecución</h4>
+  <p class="sub">Completa los datos y copia el mensaje para la radio.</p>
+  <div style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))">
+   <label>Unidad<input class="f rg" id="g1" value="carro PROCEPOL Las Condes"></label>
+   <label>Tipo<select class="f rg" id="g2"><option value="vehicular">Vehicular</option><option value="de infantería">Infantería</option><option value="de alto riesgo">Alto riesgo</option></select></label>
+   <label>Objetivo<input class="f rg" id="g3" value="un sedán negro"></label>
+   <label>Motivo<input class="f rg" id="g4" value="cuyo conductor evade un control policial"></label>
+   <label>Dirección<select class="f rg" id="g5"><option>norte</option><option>sur</option><option>oriente</option><option>poniente</option></select></label>
+   <label style="display:flex;gap:8px;align-items:center;margin-top:22px"><input type="checkbox" class="rg" id="g6" checked style="width:22px;height:22px;accent-color:#00224c"> Solicitar apoyo</label>
+  </div>
+  <p class="radio-ex" id="gout" style="margin:16px 0 12px"></p>
+  <button class="b y" id="gcopy">Copiar mensaje</button> <span id="gok" style="font-weight:700;margin-left:8px"></span>
+ </div>
+
+ <h3>9.5 Allanamientos</h3>
+ <div class="two">
+  <div>
+   <div class="scroll"><table class="stack"><thead><tr><th>Modalidad</th><th>Explicación</th></tr></thead><tbody>
+    <tr><td>Orden judicial</td><td>Autorización de un tribunal competente.</td></tr>
+    <tr><td>Consentimiento</td><td>El propietario o persona facultada autoriza libremente.</td></tr>
+    <tr><td>Excepción legal</td><td>Situación excepcional que permite entrar sin orden.</td></tr>
+   </tbody></table></div>
+   <ol class="steps" style="margin-top:12px"><li><span><b>Preparación:</b> motivo, ubicación y autorización.</span></li><li><span><b>Identificación</b> e informar el motivo.</span></li><li><span><b>Ingreso</b> solo con autorización o excepción.</span></li><li><span><b>Registro</b> de lo relacionado con la diligencia.</span></li><li><span><b>Incautación</b> de lo vinculado a la investigación.</span></li><li><span><b>Cierre:</b> dejar constancia.</span></li></ol>
+  </div>
+  <div>
+   <div class="card"><b>Se puede incautar</b><p>Armas y municiones, sustancias ilícitas, dinero del delito, documentos, equipos electrónicos, vehículos vinculados, objetos sustraídos y otros de interés investigativo.</p></div>
+   <div class="card" style="margin-top:16px"><b>Prohibido</b><ul><li>Entrar por simples sospechas</li><li>Allanar sin autorización o fundamento</li><li>Sustraer objetos ajenos a la investigación</li><li>Dañar propiedad innecesariamente</li><li>Intimidar a los ocupantes</li><li>Inventar o modificar evidencias</li></ul></div>
+  </div>
+ </div>
+
+ <h3>9.6 Delitos en flagrancia</h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>Situación</th><th>Ejemplo</th></tr></thead><tbody>
+  <tr><td>Delito en ejecución</td><td>Alguien está robando un vehículo.</td></tr>
+  <tr><td>Recién cometido</td><td>Se sorprende a la persona justo después de una agresión.</td></tr>
+  <tr><td>Huida del lugar</td><td>La víctima identifica al autor mientras escapa.</td></tr>
+  <tr><td>Hallazgo de evidencias</td><td>Se le encuentran especies u objetos del delito.</td></tr>
+  <tr><td>Identificación por testigos</td><td>Un testigo presencial lo señala en tiempo inmediato.</td></tr>
+  <tr><td>Registro audiovisual</td><td>Una grabación lo muestra cometiendo el delito.</td></tr>
+ </tbody></table></div>
+ <div class="two" style="margin-top:16px">
+  <div class="card"><b>Cómo actuar</b><ol><li>Identificar delito y circunstancias</li><li>Detener la conducta delictiva</li><li>Proteger a víctimas y terceros</li><li>Detener a los responsables</li><li>Identificar testigos</li><li>Recopilar evidencias</li><li>Trasladar y documentar</li></ol></div>
+  <div class="card"><b>Flagrancia vs. sospecha</b><p><b>Flagrancia:</b> permite detener. <b>Sospecha:</b> no permite detener automáticamente; se necesitan más antecedentes o autorización.</p><p><b>Tiempo inmediato:</b> según el art. 130, puede llegar a 24 horas solo en los casos de las letras d), e) y f). No vale cualquier sospecha de las últimas 24 horas.</p></div>
+ </div>
+
+ <div class="tool">
+  <h4>¿Puedo detener? — verificador rápido</h4>
+  <p class="sub">Toca la situación que tienes enfrente.</p>
+  <div id="fbtns" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+  <div id="fres" style="margin-top:16px"></div>
+ </div>
+
+ <h3>9.7 Trabajo en el sitio del suceso</h3>
+ <div class="note">La prioridad siempre es proteger la vida. Preservar evidencias nunca debe impedir atender a una víctima.</div>
+ <div class="two" style="margin-top:16px">
+  <ol class="steps"><li><span><b>Asegurar el lugar:</b> sin peligros, atender lesionados.</span></li><li><span><b>Aislar el área</b> con un perímetro.</span></li><li><span><b>Observar</b> condiciones y posibles evidencias.</span></li><li><span><b>Fotografiar y documentar</b> antes de retirar nada.</span></li><li><span><b>Recolectar evidencias</b> identificándolas bien.</span></li><li><span><b>Registrar y entregar:</b> quién recogió y quién recibió.</span></li><li><span><b>Finalizar</b> con un informe.</span></li></ol>
+  <div>
+   <div class="card"><b>Qué se puede encontrar</b><p>Huellas dactilares, evidencia balística (vainillas, proyectiles, armas), rastros biológicos (sangre, cabello), objetos y documentos del delito.</p></div>
+   <div class="card" style="margin-top:16px"><b>Prohibido en el SS</b><p>Entrar sin necesidad al área aislada, manipular sin justificación, retirar sin registrar, dejar que civiles alteren el lugar, inventar hallazgos o alterar antecedentes.</p></div>
+  </div>
+ </div>
+
+ <h3>Errores comunes que debes evitar</h3>
+ <div class="grid">
+  <div class="card"><b>Detener por sospecha</b><p>Sin flagrancia ni orden, no hay detención. Primero reúne antecedentes.</p></div>
+  <div class="card"><b>Disparar a quien huye</b><p>Huir no es amenaza para la vida: usa medios de control adecuados.</p></div>
+  <div class="card"><b>Mover evidencia sin fijarla</b><p>Primero foto y registro; después levantamiento y N.U.E.</p></div>
+  <div class="card"><b>Allanar sin autorización</b><p>Solo con orden judicial, consentimiento o excepción legal.</p></div>
+  <div class="card"><b>Olvidar el registro</b><p>Cada detención, disparo o allanamiento se documenta.</p></div>
+  <div class="card"><b>Persecución temeraria</b><p>Si el riesgo para civiles supera el objetivo, se corta.</p></div>
+ </div>
+ <p style="font-size:13px;color:var(--mut)">Resumen basado en las prohibiciones y reglas del manual.</p>
+
+ <h3>9.8 Consideraciones finales</h3>
+ <p>Lo no contemplado se consulta con la superioridad. Se prioriza la seguridad de las personas, sus derechos y la correcta recopilación de antecedentes. La calidad del trabajo no se mide por la cantidad de detenciones, sino por la correcta ejecución de cada procedimiento.</p>
+</section>
+
+<style>
+footer{background:var(--navy);color:#fff;text-align:center;padding:40px 20px;border-top:5px solid var(--y)}
+footer p{margin:0 auto;max-width:640px;opacity:.8;font-size:14px}
+footer strong{display:block;font:500 24px Oswald,sans-serif;margin-bottom:8px;color:var(--y)}
+</style>
+<style>
+.gen-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.gen-tabs .b{background:var(--chip);color:var(--ink)}.gen-tabs .b.on{background:var(--navy);color:#fff;box-shadow:inset 0 -4px 0 var(--y)}
+.gen{display:grid;gap:20px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+@media(max-width:1100px){.gen{grid-template-columns:minmax(0,1fr)}}
+.gen[hidden]{display:none}
+.gform{display:grid;gap:12px}
+.gform fieldset{border:0;border-top:3px solid var(--y);background:var(--card);box-shadow:0 1px 3px #0002;padding:14px 16px;margin:0;display:grid;gap:10px}
+.gform legend{font:500 18px Oswald,sans-serif;color:var(--hd);padding:0 6px;background:var(--card)}
+.gform label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.gform textarea.f{min-height:90px;resize:vertical;font:15px/1.5 "Open Sans"}
+.two-c{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
+.rep{border:2px dashed var(--line);border-radius:8px;padding:10px;display:grid;gap:8px;position:relative;animation:pop .3s}
+.rep .x{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:0;background:var(--chip);color:var(--ink);cursor:pointer}
+.add{justify-self:start;background:var(--chip);color:var(--ink)}
+.chk{display:flex;flex-wrap:wrap;gap:6px}.chk label{display:flex;gap:6px;align-items:center;font-weight:600;background:var(--chip);padding:6px 10px;border-radius:999px;cursor:pointer}
+.paper-wrap{position:sticky;top:16px}
+.paper{background:#fff;color:#111;font:14px/1.45 "Times New Roman",Times,serif;padding:36px 40px;box-shadow:0 6px 24px #0003;min-height:400px;max-height:80vh;overflow:auto}
+.paper h1{font:700 20px Arial,sans-serif;text-align:center;margin:0 0 14px;color:#111}
+.paper .hd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:16px}
+.paper .lg{font:900 46px/1 "Roboto Slab",serif;color:#00224c}
+.paper .mp{text-align:right;font-size:12px}.paper .mp i{display:block}
+.paper h4{font:700 14px "Times New Roman",serif;margin:14px 0 6px;color:#111}
+.paper u{text-decoration:underline}
+.paper table{width:100%;border-collapse:collapse;box-shadow:none;font-size:13px;background:#fff}
+.paper td,.paper th{border:1px solid #111;padding:5px 8px;text-align:center;color:#111;background:#fff;font:13px "Times New Roman",serif}
+.paper th{font-weight:700}
+.paper .od{font-family:Arial,sans-serif}
+.paper .od .tt{font-size:12px}.paper .od .nm{font:700 26px Arial,sans-serif;margin:6px 0 10px}
+.paper .od dl{display:grid;grid-template-columns:120px 1fr;margin:0;font-size:12px}.paper .od dt{text-transform:uppercase}.paper .od dd{margin:0}
+.paper .od hr{border:0;border-top:1px solid #111;margin:12px 0}
+.paper .ph{color:#999}
+.gen-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+</style>
+<section id="generadores">
+ <h2>10. Generadores <span>de documentos</span></h2>
+ <div class="ess"><b class="t">CÓMO SE USA</b><ul><li>Elige el documento, llena los campos y mira la vista previa al lado.</li><li>Pulsa <b>Descargar Word (.docx)</b> para bajar el documento listo, o <b>Copiar documento</b> para pegarlo en tu copia de la plantilla.</li><li>Tu borrador se guarda solo en este navegador, para que no lo pierdas si cierras la página.</li></ul></div>
+ <div class="gen-tabs" id="genTabs"><button class="b on" data-g="cart">Cartilla de investigación</button><button class="b" data-g="orden">Orden de detención</button><button class="b" disabled style="opacity:.5;cursor:default">N.U.E. (próximamente)</button></div>
+
+ <div class="gen" id="gen-cart">
+  <form class="gform" id="fCart" autocomplete="off">
+   <fieldset><legend>Encabezado</legend>
+    <div class="two-c"><label>Fecha del informe<input class="f" name="fecha" placeholder="12.DIC.026"></label><label>Detective titular del informe<input class="f" name="titular" placeholder="Subinspector Pérez"></label></div>
+    <div class="two-c"><label>Detective a cargo<input class="f" name="cargo"></label><label>Detectives asignados<input class="f" name="asignados" placeholder="Det. Rojas, Det. Soto"></label></div>
+    <label>Fecha de emisión<input class="f" name="emision" placeholder="12.DIC.026"></label>
+    <div><b style="font-size:14px">Brigadas involucradas</b><div class="chk" id="cBrig"></div></div>
+   </fieldset>
+   <fieldset><legend>Datos del hecho</legend>
+    <div class="two-c"><label>Fecha y hora de los sucesos<input class="f" name="fhora" placeholder="11.DIC.026 · 23:40 hrs"></label><label>Tipo de S.S.<select class="f" name="tiposs"><option>Abierto</option><option>Cerrado</option><option>Mixto</option></select></label></div>
+    <label>Dirección del sitio del suceso<input class="f" name="dir"></label>
+   </fieldset>
+   <fieldset><legend>Testigos</legend><div id="rTest" style="display:grid;gap:8px"></div><button type="button" class="b add" data-add="test">+ Agregar testigo</button></fieldset>
+   <fieldset><legend>I. Narrativa de la denuncia</legend><textarea class="f" name="narr" placeholder="Se recibe llamado al 134…"></textarea></fieldset>
+   <fieldset><legend>II. Evidencias</legend><div id="rEv" style="display:grid;gap:8px"></div><button type="button" class="b add" data-add="ev">+ Agregar evidencia</button></fieldset>
+   <fieldset><legend>III. Sospechosos involucrados</legend><div id="rSos" style="display:grid;gap:8px"></div><button type="button" class="b add" data-add="sos">+ Agregar sospechoso</button></fieldset>
+   <fieldset><legend>IV. Cargos imputables</legend><textarea class="f" name="cargos" placeholder="Robo con intimidación…"></textarea></fieldset>
+   <fieldset><legend>V. Avance cronológico</legend><div id="rAv" style="display:grid;gap:8px"></div><button type="button" class="b add" data-add="av">+ Agregar avance</button></fieldset>
+  </form>
+  <div class="paper-wrap"><div class="paper" id="pCart"></div>
+   <div class="gen-bar"><button class="b y dl" id="dlCart" hidden>⬇ Descargar Word (.docx)</button><button class="b y" id="cpCart">Copiar documento</button><button class="b" id="clCart" style="background:var(--chip);color:var(--ink)">Limpiar</button><span id="okCart" style="font-weight:700"></span></div></div>
+ </div>
+
+ <div class="gen" id="gen-orden" hidden>
+  <form class="gform" id="fOrd" autocomplete="off">
+   <fieldset><legend>Orden</legend>
+    <div class="two-c"><label>Emitido<input class="f" name="emit" placeholder="12.DIC.026"></label><label>Nombre y apellido<input class="f" name="nombre" placeholder="Juan Pérez"></label></div>
+   </fieldset>
+   <fieldset><legend>Descripción</legend>
+    <div class="two-c"><label>Edad<input class="f" name="edad"></label><label>Sexo<select class="f" name="sexo"><option value="">—</option><option>M</option><option>F</option></select></label></div>
+    <div class="two-c"><label>Cabello<input class="f" name="cabello"></label><label>Vello facial<input class="f" name="vello"></label></div>
+    <div class="two-c"><label>Color de ojos<input class="f" name="ojos"></label><label>Raza<input class="f" name="raza"></label></div>
+    <label>Tatuajes<input class="f" name="tatuajes"></label>
+   </fieldset>
+   <fieldset><legend>Datos</legend>
+    <div class="two-c"><label>Vehículo<input class="f" name="vehiculo"></label><label>Teléfono<input class="f" name="tel"></label></div>
+    <label>Riesgo<select class="f" name="riesgo"><option value="">—</option><option>Bajo</option><option>Medio</option><option>Alto</option></select></label>
+    <label>Delitos<input class="f" name="delitos" placeholder="Robo con violencia, receptación"></label>
+   </fieldset>
+   <fieldset><legend>Observaciones</legend><textarea class="f" name="obs" placeholder="Narrativa…"></textarea></fieldset>
+  </form>
+  <div class="paper-wrap"><div class="paper" id="pOrd"></div>
+   <div class="gen-bar"><button class="b y dl" id="dlOrd" hidden>⬇ Descargar Word (.docx)</button><button class="b y" id="cpOrd">Copiar documento</button><button class="b" id="clOrd" style="background:var(--chip);color:var(--ink)">Limpiar</button><span id="okOrd" style="font-weight:700"></span></div></div>
+ </div>
+ <p style="font-size:13px;color:var(--mut)" id="dlNote">Al copiar se intenta mantener negritas y tablas; si tu navegador no lo permite, se copia como texto simple.</p>
+</section>
+
+<section id="glosario">
+ <h2>11. <span>Glosario</span></h2>
+ <dl class="glo">
+  <div><dt>SS</dt><dd>Sitio del suceso: lugar donde ocurrió el hecho delictivo.</dd></div>
+  <div><dt>N.U.E.</dt><dd>Número Único de Evidencia: registro de cada indicio levantado.</dd></div>
+  <div><dt>EPP</dt><dd>Elementos de protección personal: barrera contra agentes contaminantes.</dd></div>
+  <div><dt>C.P.P.</dt><dd>Código Procesal Penal.</dd></div>
+  <div><dt>PROCEPOL</dt><dd>Procedimientos Policiales: reglas básicas de actuación de la BDI.</dd></div>
+  <div><dt>CIPOL</dt><dd>Estación a la que se llama por radio en el ejemplo de persecución del manual.</dd></div>
+  <div><dt>Indicio</dt><dd>Material perceptible ligado al hecho, antes de ser analizado.</dd></div>
+  <div><dt>Evidencia</dt><dd>Indicio ya analizado científica o técnicamente.</dd></div>
+  <div><dt>Medio de prueba</dt><dd>Evidencia presentada y aceptada ante el Juez de Garantía.</dd></div>
+  <div><dt>Fijación</dt><dd>Documentar posición y características: fotos, planimetría, croquis, descripción.</dd></div>
+  <div><dt>Cadena de custodia</dt><dd>Registro de quién encontró, recogió, recibió y resguardó cada evidencia.</dd></div>
+  <div><dt>Flagrancia</dt><dd>Situaciones del Art. 130 que permiten detener sin orden judicial.</dd></div>
+  <div><dt>Allanamiento</dt><dd>Ingreso a un domicilio o recinto privado para buscar personas u objetos.</dd></div>
+  <div><dt>OOC</dt><dd>Fuera del personaje (out of character), en el servidor de rol.</dd></div>
+ </dl>
+</section>
+</main>
+</div>
+<footer><div style="display:flex;height:6px;max-width:260px;margin:0 auto 24px"><i style="flex:1;background:#0039a6"></i><i style="flex:1;background:#fff"></i><i style="flex:1;background:#d52b1e"></i></div>
+ <strong>«Investigar para detener, y no detener para investigar.»</strong>
+ <p>Brigada de Investigaciones · Manual de bolsillo. Uso exclusivo de miembros de la BDI.</p>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const units=[["BRIANCO","Antinarcóticos y Crimen Organizado"],["BIRO","Investigadora de Robos"],["BH","Homicidios"],["BAPOL","Aeropolicial"],["BRTM","Reacción Táctica Metropolitana"],["BIP","Inteligencia Policial"],["BIPE","Investigaciones Policiales Especiales"]];
+let P={r:'',b:''};try{P=Object.assign(P,JSON.parse(localStorage.getItem('bdiPerfil')||'{}'))}catch(e){}
+const drawUnits=()=>{$('units').innerHTML=units.map(([a,n])=>`<div class="unit${a===P.b?' mine':''}"><abbr>${a}</abbr><span>Brigada de ${n}${a===P.b?'<em>Tu brigada</em>':''}</span></div>`).join('')};drawUnits();
+
+const alpha="A Alfa,B Beta,C Carlos,D Delta,E Eco,F Faro,G Golfo,H Hotel,I India,J Julio,K Kilo,L Lima,LL Doble lima,M Miguel,N Noviembre,O Oscar,P Papa,Q Quebec,R Romeo,S Sierra,T Tango,U Uniforme,V Víctor,W Whisky,X Equis,Y Yanqui,Z Zulú".split(',');
+$('alpha').innerHTML=alpha.map(x=>{const i=x.indexOf(' ');return `<div><span>${x.slice(0,i)}</span>${x.slice(i+1)}</div>`}).join('');
+
+const codes=[["Q","Consultado"],["QTX","Inicia servicio"],["QSU","Primer turno"],["QRS","Segundo turno"],["QRH","Tercer turno"],["QTH","Ubicación"],["QRT","Finaliza transmisión"],["QSA","Calidad de señal 1-5"],["QAQ","Solicita respuesta al comunicado"],["QAP","Queda en atención"],["QRU","Sin novedad"],["QSL","Comprendido"],["QRZ","Quién llama, indique sigla"],["QRL","Estoy ocupado"],["QTA","Sin efecto"],["QRM","Tengo interferencia"],["QTC","Tengo comunicado"],["QSO","Solicito enlace"],["QRV","Estoy preparado para escribir"],["QAZ","Funcionarios fuera del carro"],["QSH","Carro solo con conductor"],["QTM","Detenido"],["QAX","Carro con jefe de unidad"],["QTZ","Oficiales en procedimiento"],["RPT","Repita comunicado"],["703","Adopte medidas de seguridad"],["707","Asalto"],["723","Concurrir a…"],["731","Consultado no registra antecedentes policiales"],["737","Efectúe patrullaje…"],["740","Delito flagrante con especies"],["811","Despacho"],["821","Robo"],["839","Efectúe llamado telefónico"],["Rojo 1","Oficial herido"]];
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const drawCodes=()=>{const q=norm($('q').value.trim());const r=codes.filter(([c,m])=>!q||norm(c+' '+m).includes(q));
+ $('codes').innerHTML=r.length?r.map(([c,m])=>`<div class="${c==='Rojo 1'?'hot':''}"><code>${esc(c)}</code><span>${esc(m)}</span></div>`).join(''):'<p>Sin resultados.</p>'};
+$('q').addEventListener('input',drawCodes);drawCodes();
+
+const ranks=[["Alto mando",[["Director General","DG"],["Prefecto General","PG"],["Prefecto Inspector","PI"]]],["Oficial en jefe",[["Prefecto","PFC"],["Subprefecto","SPF"],["Comisario","COM"]]],["Oficial",[["Subcomisario","SBC"],["Inspector","ISP"],["Subinspector","SBI"],["Detective","DET"],["Aspirante","ASP"]]],["Agente policial",[["Agente Policial Superior","APS"],["Agente Policial","AP"],["Agente Policial Estudiante","APE"]]]];
+const drawRanks=()=>{$('ranks').innerHTML=ranks.map(([g,l])=>`<div class="card rank"><h3>${g}</h3><ul>${l.map(([n,s])=>`<li${s===P.r?' class="me"':''}>${n}<span>${s}</span></li>`).join('')}</ul></div>`).join('')};drawRanks();
+
+const arms=[["Glock","Arma corta, semiautomática, letal reglamentaria. Protección simple y eficaz; reducción de sospechosos hostiles si es necesario.","Corta"],["Escopeta","Arma larga, semiautomática. Para situaciones de mayor calibre y alto riesgo.","Alto riesgo"],["Subfusil SAF","Arma larga, letal. Para situaciones de medio calibre.","Medio calibre"],["Fusil Galil","Fusil, arma larga, letal.","Larga"]];
+$('arms').innerHTML=arms.map(([n,d,k])=>`<div class="card arm"><b>${n}</b><p>${d}</p><span class="k">${k}</span></div>`).join('');
+
+const princ=[["Intercambio de Locard","Todo contacto entre objetos o personas deja un rastro en el otro."],["Uso","Todo delito usa un medio o herramienta que puede dejar evidencia."],["Producción","Toda acción provoca cambios o evidencias materiales."],["Correspondencia","Al interactuar, un objeto deja en otro características que permiten relacionarlos."],["Reconstrucción","Integrar los indicios para establecer la secuencia lógica de los hechos."],["Probabilidad","Las conclusiones periciales se expresan en grado de probabilidad científica."],["Certeza jurídica","Con evidencia de calidad y métodos validados (ADN, huellas) se llega a conclusiones concluyentes."]];
+$('princ').innerHTML=princ.map(([t,d],i)=>`<div class="card"><b>${i+1}. ${t}</b><p>${d}</p></div>`).join('');
+
+const rastreo=[["Espiral","Recorrido en espiral del centro a la periferia o al revés.","Sitios abiertos y despejados, un investigador.","Fácil, observación continua, poco personal.","Puede dejar espacios; malo con obstáculos."],["Lineal o peine","Líneas paralelas que cubren el área.","Grandes superficies abiertas, con equipo.","Excelente cobertura, menos omisiones.","Requiere coordinación; poco práctico en espacios chicos."],["Cuadrícula","Dos recorridos lineales perpendiculares.","Búsqueda exhaustiva o evidencias pequeñas.","Alta precisión; cada área se revisa dos veces.","Más tiempo, personal y planificación."],["Zonas o sectores","División del SS en áreas independientes.","Viviendas, edificios, oficinas.","Ordena y permite distribuir funciones.","Una mala delimitación deja áreas sin revisar."]];
+$('rastreo').innerHTML=rastreo.map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<td><b>${c}</b></td>`).join('')}</tr>`).join('');
+
+const procp=[["Legalidad","Toda actuación tiene fundamento normativo o justificación válida."],["Necesidad","Responde a una necesidad real del procedimiento."],["Proporcionalidad","La intensidad va acorde a la gravedad y la amenaza."],["Responsabilidad","Cada funcionario responde por sus actuaciones."],["Objetividad","Decisiones basadas en antecedentes verificables, no en prejuicios."],["Respeto a los derechos","Integridad física, dignidad y derechos de todos."]];
+document.querySelectorAll('section[id]').forEach(sec=>new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('nav.toc a').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'}).observe(sec));
+$('procp').innerHTML=procp.map(([t,d])=>`<div class="card"><b>${t}</b><p>${d}</p></div>`).join('');
+
+const lvl=[["Presencia policial","El funcionario controla la situación con su presencia.","#1f4f8a"],["Comunicación verbal","Instrucciones, advertencias y diálogo.","#16407a"],["Fuerza física","Reducción e inmovilización ante resistencia o agresión.","#0d3264"],["Elementos menos letales","Elementos autorizados para controlar agresiones.","#00224c"],["Potencialmente letal","Excepcional, ante amenaza grave e inminente a la vida.","#b3261e"]];
+$('lvl').innerHTML=lvl.map(([t,d,c],i)=>`<div style="background:${c};width:${60+i*10}%;min-width:min(100%,280px)"><b>Nivel ${i+1}</b><span><b style="font-weight:700">${t}:</b> ${d}</span></div>`).join('');
+
+// ---- interactividad ----
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// reveal
+const revEls=[...document.querySelectorAll('section h2, section h3, .card, .unit, .tool, .steps li, table:not(.paper table), .flow, .note, .alpha div, .ess, .tip, dl.glo div, .ladder div')];
+revEls.forEach(e=>e.classList.add('reveal'));
+const ro2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro2.unobserve(e.target)}}),{threshold:.12});
+revEls.forEach((e,i)=>{e.style.transitionDelay=((i%4)*70)+'ms';ro2.observe(e)});
+// progress + up
+const prog=$('prog'),up=$('up');
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);prog.style.width=(p*100)+'%';up.classList.toggle('show',h.scrollTop>600)},{passive:true});
+up.onclick=()=>scrollTo({top:0,behavior:RM?'auto':'smooth'});
+// typewriter
+const tw=$('tw'),full=tw.textContent;
+if(!RM){let i=0;tw.textContent='';const t=()=>{tw.textContent=full.slice(0,++i);if(i<full.length)setTimeout(t,45)};setTimeout(t,900)}
+// deletreador
+const AL={A:'Alfa',B:'Beta',C:'Carlos',D:'Delta',E:'Eco',F:'Faro',G:'Golfo',H:'Hotel',I:'India',J:'Julio',K:'Kilo',L:'Lima',M:'Miguel',N:'Noviembre',O:'Oscar',P:'Papa',Q:'Quebec',R:'Romeo',S:'Sierra',T:'Tango',U:'Uniforme',V:'Víctor',W:'Whisky',X:'Equis',Y:'Yanqui',Z:'Zulú'};
+const NUM=['Cero','Uno','Dos','Tres','Cuatro','Cinco','Seis','Siete','Ocho','Nueve'];
+const spell=()=>{const v=$('spellIn').value.toUpperCase().normalize('NFD').replace(/[̀-̂̄-ͯ]/g,'').normalize('NFC');const out=[];
+ for(let i=0;i<v.length;i++){const c=v[i];if(c==='L'&&v[i+1]==='L'){out.push(['LL','Doble lima']);i++;continue}
+  if(AL[c])out.push([c,AL[c]]);else if(/\d/.test(c))out.push([c,NUM[+c]]);else if(c==='Ñ')out.push(['Ñ','Eñe']);else if(c.trim())out.push([c,c]);else out.push([' ','—'])}
+ $('spellOut').innerHTML=out.map(([c,w],i)=>`<span style="background:#00224c;border:2px solid #2a4f85;border-radius:8px;padding:6px 10px;animation:pop .35s ${i*40}ms both"><b style="color:var(--y);font-family:Oswald">${esc(c)}</b> ${esc(w)}</span>`).join('')};
+$('spellIn').addEventListener('input',spell);
+// quiz
+let sc=0,st=0,cur;
+const newQ=()=>{cur=codes[Math.floor(Math.random()*codes.length)];const wrong=codes.filter(c=>c!==cur).sort(()=>Math.random()-.5).slice(0,3);
+ const opts=[cur,...wrong].sort(()=>Math.random()-.5);
+ const qc=$('qcode');qc.textContent=cur[0];qc.style.animation='none';qc.offsetWidth;qc.style.animation='pop .45s';
+ $('qopts').innerHTML=opts.map(o=>`<button class="opt" data-m="${esc(o[1])}">${esc(o[1])}</button>`).join('');$('qmsg').textContent=''};
+$('qopts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||$('qopts').dataset.lock)return;$('qopts').dataset.lock=1;
+ const ok=b.dataset.m===cur[1];b.classList.add(ok?'ok':'bad');
+ if(ok){sc+=10;st++;$('qmsg').textContent=st>=3?`¡Excelente, detective! ${st} seguidas.`:'¡Correcto! QSL.'}
+ else{st=0;$('qmsg').textContent=`Negativo. ${cur[0]} = ${cur[1]}`;[...$('qopts').children].find(x=>x.dataset.m===cur[1]).classList.add('ok')}
+ $('qs').textContent=sc;$('qr').textContent=st;setTimeout(()=>{delete $('qopts').dataset.lock;newQ()},ok?900:1800)});
+newQ();
+// rastreo
+const svg=$('msvg');
+const spiralD=()=>{let d='';for(let t=0;t<=6*Math.PI*2;t+=.15){const r=4+t*2.15;const x=150+r*Math.cos(t)*1.35,y=100+r*Math.sin(t)*.9;d+=(d?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}return d};
+const linesD=()=>{let d='M20 15';for(let i=0;i<9;i++){const x=20+i*32.5;d+=`L${x} ${i%2?15:185}L${x+32.5>280?x:x+32.5} ${i%2?15:185}`}return d};
+const gridD=()=>{let d='M20 15';for(let i=0;i<9;i++){const x=20+i*32.5;d+=`L${x} ${i%2?15:185}`+(i<8?`L${x+32.5} ${i%2?15:185}`:'')}d+='M20 15';for(let j=0;j<6;j++){const y=15+j*34;d+=`L${j%2?20:280} ${y}`+(j<5?`L${j%2?20:280} ${y+34}`:'')}return d};
+const M=[["Espiral",spiralD,"Recorrido en espiral desde el centro a la periferia o al revés.","Sitios abiertos y despejados, con un solo investigador.","Fácil y con poco personal.","Puede dejar espacios; malo con obstáculos."],
+["Lineal o peine",linesD,"Líneas paralelas que cubren toda el área.","Superficies grandes y abiertas, con un equipo.","Excelente cobertura.","Requiere coordinación."],
+["Cuadrícula",gridD,"Dos recorridos lineales perpendiculares.","Búsqueda exhaustiva o evidencias pequeñas.","Cada área se revisa dos veces.","Más tiempo y personal."],
+["Zonas o sectores",null,"El SS se divide en áreas que se revisan por separado.","Casas, edificios, oficinas.","Ordena y reparte funciones.","Una mala delimitación deja áreas sin revisar."]];
+const drawM=i=>{[...$('mtabs').children].forEach((b,j)=>b.classList.toggle('on',i===j));const m=M[i];
+ svg.innerHTML='<rect x="8" y="5" width="284" height="190" fill="none" stroke="currentColor" stroke-opacity=".25"/>'+(m[1]?`<path class="trace" pathLength="1" d="${m[1]()}"/>`:
+  [[12,9,140,90],[148,9,140,90],[12,101,140,90],[148,101,140,90]].map(([x,y,w,h],k)=>`<rect class="zone" style="animation-delay:${k*.45}s" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/><text x="${x+w/2}" y="${y+h/2+12}" text-anchor="middle" font-family="Oswald" font-size="34" fill="#ffd100" class="zn" style="animation-delay:${k*.45+.2}s">${k+1}</text>`).join(''))+
+  '<circle cx="150" cy="100" r="5" fill="#d52b1e"><title>Evidencia</title></circle>';
+ $('minfo').innerHTML=`<b style="font:500 24px Oswald;color:var(--hd)">${m[0]}</b><p>${m[2]}</p><p><b>Cuándo:</b> ${m[3]}</p><p><b>✔</b> ${m[4]}<br><b>✖</b> ${m[5]}</p><button class="b" id="mrep">↻ Repetir animación</button>`;
+ $('mrep').onclick=()=>drawM(i)};
+$('mtabs').innerHTML=M.map((m,i)=>`<button class="b" data-i="${i}">${m[0]}</button>`).join('');
+$('mtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)drawM(+b.dataset.i)});drawM(0);
+// fuerza
+const setF=n=>{$('fr').value=n;const [t,d,c]=lvl[n-1];const f=$('fcard');f.style.background=c;
+ f.innerHTML=`<div style="font:500 14px Oswald;opacity:.8">NIVEL ${n} DE 5</div><div style="font:500 28px Oswald;margin:2px 0 6px">${t}</div><div>${d}</div><div class="sp" style="background:#ffffff33;margin-top:12px"><i style="width:${n*20}%"></i></div>`;
+ [...$('lvl').children].forEach((x,i)=>x.classList.toggle('on',i===n-1))};
+$('fr').addEventListener('input',e=>setF(+e.target.value));
+$('lvl').addEventListener('click',e=>{const d=e.target.closest('#lvl>div');if(d)setF([...$('lvl').children].indexOf(d)+1)});setF(1);
+// checklists
+document.querySelectorAll('ol.steps').forEach(ol=>{const bar=document.createElement('div');bar.innerHTML='<div class="sp"><i></i></div><div class="spt"></div>';ol.after(bar);
+ const upd=()=>{const n=ol.querySelectorAll('li.done').length,t=ol.children.length;bar.querySelector('i').style.width=(n/t*100)+'%';bar.querySelector('.spt').textContent=n===t?'✔ Procedimiento completo':`${n}/${t} pasos · toca un paso para marcarlo`};
+ ol.addEventListener('click',e=>{const li=e.target.closest('li');if(li){li.classList.toggle('done');upd()}});upd()});
+// generador radial
+const gen=()=>{const v=id=>$(id).value.trim();$('gout').textContent=`«CIPOL, ${v('g1')||'carro'} inicia persecución ${v('g2')} a ${v('g3')||'un sospechoso'}${v('g4')?', '+v('g4'):''}. Se desplaza en dirección ${v('g5')}.${$('g6').checked?' Solicito apoyo de unidades disponibles.':''}»`};
+document.querySelectorAll('.rg').forEach(x=>x.addEventListener('input',gen));gen();
+$('gcopy').onclick=async()=>{try{await navigator.clipboard.writeText($('gout').textContent);$('gok').textContent='¡Copiado! QSL'}catch(e){$('gok').textContent='Selecciona el texto y cópialo'}setTimeout(()=>$('gok').textContent='',2500)};
+// verificador flagrancia
+const FL=[["Lo veo robando un auto ahora",1,"Delito en ejecución: flagrancia (Art. 130)."],["Acaba de agredir a alguien",1,"Delito recién cometido: flagrancia."],["La víctima lo señala mientras huye",1,"Huida del lugar señalado por el ofendido: flagrancia."],["Tiene encima objetos del delito recién cometido",1,"Hallazgo de evidencias en tiempo inmediato: flagrancia."],["Una grabación lo muestra en tiempo inmediato",1,"Registro audiovisual en tiempo inmediato: flagrancia."],["Tiene orden de detención vigente",2,"Orden judicial: procede la detención."],["Me dijeron que robó hace 3 días",0,"No es flagrancia: reúne antecedentes y gestiona una orden."],["Solo tengo una sospecha",0,"La sospecha no permite detener automáticamente."],["Se niega a colaborar sin otro motivo",0,"No hay fundamento legal para detener."]];
+$('fbtns').innerHTML=FL.map((f,i)=>`<button class="b" style="background:var(--chip);color:var(--ink)" data-i="${i}">${f[0]}</button>`).join('');
+$('fbtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const [,ok,txt]=FL[+b.dataset.i];
+ $('fres').innerHTML=`<div style="animation:pop .4s;padding:18px 20px;border-left:8px solid ${ok?'#3ddc84':'#ff6b5e'};background:${ok?'#1b7a3e':'#8b1d16'};color:#fff"><div style="font:500 26px Oswald">${ok?'✔ PUEDES DETENER':'✖ NO PUEDES DETENER'}</div><div>${txt}</div></div>`});
+
+// sidebar
+const secs=[...document.querySelectorAll('main section[id]')];
+const nav=$('sideNav');let hn=0;
+nav.innerHTML=secs.map((sec,i)=>{const h2=sec.querySelector('h2');const t=h2.textContent.replace(/^\d+\.\s*/,'').trim();
+ const subs=[...sec.querySelectorAll('h3')].filter(h=>!h.closest('.rank,.tool')).map(h=>{if(!h.id)h.id='s'+(++hn);return `<a class="l2" href="#${h.id}">${esc(h.textContent)}</a>`}).join('');
+ return `<div class="grp" data-s="${sec.id}"><a class="l1" href="#${sec.id}"><span class="n">${i+1}</span>${esc(t)}</a><div class="subs"><div>${subs}</div></div></div>`}).join('');
+const closeM=()=>{document.body.classList.remove('menu');$('burger').setAttribute('aria-expanded','false')};
+$('burger').onclick=()=>{document.body.classList.add('menu');$('burger').setAttribute('aria-expanded','true')};
+$('sideX').onclick=closeM;$('veil').onclick=closeM;
+nav.addEventListener('click',e=>{if(e.target.closest('a'))closeM()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;
+ const sec=e.target.closest('section[id]')||e.target;
+ nav.querySelectorAll('.grp').forEach(g=>{const on=g.dataset.s===sec.id;g.classList.toggle('open',on);g.querySelector('.l1').classList.toggle('on',on)});
+ nav.querySelectorAll('.l2').forEach(a=>a.classList.toggle('on',a.hash==='#'+id))}),{rootMargin:'-30% 0px -60% 0px'});
+secs.forEach(x=>spy.observe(x));document.querySelectorAll('main section h3[id]').forEach(x=>spy.observe(x));
+$('sideQ').addEventListener('input',e=>{const q=norm(e.target.value.trim());nav.classList.toggle('q',!!q);
+ nav.querySelectorAll('.grp').forEach(g=>{let any=false;g.querySelectorAll('.l2').forEach(a=>{const m=!q||norm(a.textContent).includes(q);a.classList.toggle('hide',!m);any=any||m&&!!q});
+  const m1=!q||norm(g.querySelector('.l1').textContent).includes(q);g.classList.toggle('hide',!(m1||any));if(m1&&q)g.querySelectorAll('.l2').forEach(a=>a.classList.remove('hide'))})});
+// ejemplos radio
+const RX=[["Inicio de servicio","«CIPOL, Detective Pérez, QTX desde cuartel. QAP.»","Avisas que inicias servicio y quedas en atención."],["Ubicación y procedimiento","«CIPOL, QTH Avenida Central con Los Olmos, QTZ por un 707.»","Das tu ubicación e informas que hay oficiales en procedimiento por un asalto."],["Detenido","«CIPOL, QTM, un sujeto por 821. Trasladamos a cuartel.»","Informas un detenido por robo."],["Consulta de antecedentes","«CIPOL, solicito consulta de RUT…» — «Q, 731.»","Te responden: consultado, no registra antecedentes policiales."],["Emergencia","«ROJO 1, ROJO 1, QTH Calle Norte frente al número 300.»","Oficial herido. Prioridad absoluta en la radio."],["Cierre","«CIPOL, QRU, QRT.»","Sin novedad, finalizas la transmisión."]];
+$('radioEx').innerHTML=RX.map(([t,m,d])=>`<div style="background:#0c3264;padding:16px"><b style="font:500 18px Oswald;color:var(--y)">${t}</b><p style="font-style:italic;margin:6px 0">${m}</p><p style="margin:0;color:#cbd6e6;font-size:14px">${d}</p></div>`).join('');
+// escalera
+const all=ranks.flatMap(r=>r[1]);
+const drawLadder=()=>{$('ladder').innerHTML=all.map(([n,s],i)=>`<div class="${s===P.r?'me':''}" style="width:${34+i*4.2}%;min-width:min(100%,180px)">${n} · ${s}${s===P.r?' ← tú':''}</div>`).join('');
+ const i=all.findIndex(x=>x[1]===P.r);const g=ranks.find(r=>r[1].some(x=>x[1]===P.r));
+ $('myRank').innerHTML=i<0?'Elige tu grado en <b>Mi perfil</b> (menú lateral) y te marcamos dónde estás en la escala.':`Como <b>${all[i][0]} (${all[i][1]})</b> estás en el escalafón ${esc(g[0])}`+(i>0?`, bajo ${all[i-1][0]}`:', en la cima de la institución')+(i<all.length-1?` y sobre ${all[i+1][0]}`:'')+'.'};
+drawLadder();
+// perfil
+$('pfR').innerHTML='<option value="">— Elige tu grado —</option>'+ranks.map(([g,l])=>`<optgroup label="${g}">${l.map(([n,s])=>`<option value="${s}">${n} (${s})</option>`).join('')}</optgroup>`).join('');
+$('pfB').innerHTML='<option value="">— Elige tu brigada —</option>'+units.map(([a,n])=>`<option value="${a}">${a} · ${n}</option>`).join('');
+$('pfR').value=P.r;$('pfB').value=P.b;
+const saveP=()=>{P.r=$('pfR').value;P.b=$('pfB').value;try{localStorage.setItem('bdiPerfil',JSON.stringify(P))}catch(e){}drawRanks();drawLadder();drawUnits();
+ $('pfMsg').textContent=P.r||P.b?'Perfil guardado en este navegador.':''};
+$('pfR').onchange=saveP;$('pfB').onchange=saveP;
+
+// ===== generadores =====
+const MES=['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
+const hoy=(()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+'.'+MES[d.getMonth()]+'.'+String(d.getFullYear()).slice(1)})();
+const ph=t=>`<span class="ph">${t}</span>`;
+const v=(x,d)=>x&&String(x).trim()?esc(x).replace(/\n/g,'<br>'):ph(d);
+const REPS={test:{box:'rTest',f:[['nombre','Nombre completo'],['tel','Teléfono']]},ev:{box:'rEv',f:[['nue','N.U.E. #'],['desc','Descripción (opcional)']]},sos:{box:'rSos',f:[['nombre','Nombre y apellido'],['edad','Edad'],['tel','Número telefónico'],['img','Imagen (link)']]},av:{box:'rAv',f:[['fecha','Fecha'],['txt','Avance']]}};
+let C={};try{C=JSON.parse(localStorage.getItem('bdiCart')||'{}')}catch(e){}
+let O={};try{O=JSON.parse(localStorage.getItem('bdiOrd')||'{}')}catch(e){}
+['test','ev','sos','av'].forEach(k=>{if(!Array.isArray(C[k])||!C[k].length)C[k]=[{}]});
+if(!Array.isArray(C.brig))C.brig=[];
+const fC=$('fCart'),fO=$('fOrd');
+$('cBrig').innerHTML=units.map(([a])=>`<label><input type="checkbox" value="${a}"> ${a}</label>`).join('');
+const drawReps=k=>{const R=REPS[k];$(R.box).innerHTML=C[k].map((it,i)=>`<div class="rep">${C[k].length>1?`<button type="button" class="x" data-del="${k}" data-i="${i}" aria-label="Quitar">✕</button>`:''}<b style="font-size:13px">${{test:'Testigo',ev:'Evidencia',sos:'Sospechoso',av:'Avance'}[k]} ${i+1}</b><div class="two-c">${R.f.map(([n,l])=>`<label>${l}<input class="f" data-k="${k}" data-i="${i}" data-n="${n}" value="${esc(it[n]||'')}"></label>`).join('')}</div></div>`).join('')};
+const fill=(form,obj)=>[...form.elements].forEach(e=>{if(e.name&&obj[e.name]!=null)e.value=obj[e.name]});
+fill(fC,C);fill(fO,O);['test','ev','sos','av'].forEach(drawReps);
+[...$('cBrig').querySelectorAll('input')].forEach(c=>c.checked=C.brig.includes(c.value));
+if(!C.brig.length&&P.b){const c=$('cBrig').querySelector(`input[value="${P.b}"]`);if(c)c.checked=true;C.brig=[P.b]}
+const confid=`<h4>VI. ACUERDO DE CONFIDENCIALIDAD:</h4><p>Bajo ninguna circunstancia este documento, su contenido o cualquier información relacionada con la investigación en curso debe ser divulgado, discutido o comentado con persona alguna o entidad externa a la Brigada de Investigaciones o Ministerio Público sin la autorización expresa y por escrito del Detective a cargo.</p><h4>VII. ADVERTENCIA DE CONFIDENCIALIDAD:</h4><p>La divulgación no autorizada de la información contenida en este informe constituye una violación grave de los protocolos de seguridad y de la ética profesional. Tal acción puede conllevar consecuencias disciplinarias severas, así como cargos administrativos, civiles y penales, incluyendo pero no limitado a: obstrucción a la justicia, complicidad después del hecho y violación de la confidencialidad de la investigación, de conformidad con el Código Penal Chileno y los reglamentos internos de la BDI.</p>`;
+const renderCart=()=>{const t=C;
+ $('pCart').innerHTML=`<h1>BRIGADA DE INVESTIGACIONES</h1><div class="hd"><div class="lg">BDI</div><div class="mp"><i>Ministerio Público</i>Brigada de Investigaciones<br>${v(t.fecha,hoy)}<br>[${v(t.titular,'Detective titular del Informe')}]</div></div>
+ <p style="margin:0"><u>DETECTIVE A CARGO:</u> ${v(t.cargo,'Responder')}<br><u>DETECTIVES ASIGNADOS:</u> ${v(t.asignados,'Responder')}<br><u>FECHA DE EMISIÓN:</u> ${v(t.emision,hoy)}<br><u>BRIGADAS INVOLUCRADAS:</u> ${t.brig.length?esc(t.brig.join(', ')):ph('Responder')}</p>
+ <h4>DATOS DEL HECHO</h4><p style="margin:0">Fecha y hora de los sucesos: ${v(t.fhora,'')}<br>Dirección Sitio del suceso: ${v(t.dir,'')}<br>Tipo de S.S.: ${esc(t.tiposs||'Abierto')}.</p>
+ <h4>DATOS DE TESTIGOS</h4>${t.test.map((x,i)=>`<p style="margin:0 0 6px">${t.test.length>1?`<b>Testigo ${i+1}</b><br>`:''}Nombre completo: ${v(x.nombre,'')}<br>Teléfono: ${v(x.tel,'')}</p>`).join('')}
+ <h4>I. NARRATIVA DE LA DENUNCIA:</h4><p>${v(t.narr,'Se recibe llamado al 134…')}</p>
+ <h4>II. EVIDENCIAS:</h4><p style="margin:0">${t.ev.map((x,i)=>`EVIDENCIA ${i+1}: N.U.E. #${v(x.nue,'XXXXX')}${x.desc?' — '+esc(x.desc):''}`).join('<br>')}</p>
+ <h4>III. SOSPECHOSOS INVOLUCRADOS:</h4>${t.sos.map((x,i)=>`<p style="margin:0 0 8px">Sospechoso ${i+1}:<br><br>Nombre y apellido: ${v(x.nombre,'')}<br>Edad: ${v(x.edad,'')}<br>Número telefónico: ${v(x.tel,'')}<br>Imagen: ${v(x.img,'')}</p>`).join('')}
+ <h4>IV. CARGOS IMPUTABLES:</h4><p>${v(t.cargos,'Responder')}</p>
+ <table><tr><th colspan="2">V. AVANCE CRONOLÓGICO DEL CASO:</th></tr>${t.av.map(x=>`<tr><td style="width:28%">${v(x.fecha,'00.MES.026')}</td><td>${v(x.txt,'Responder')}</td></tr>`).join('')}</table>
+ ${confid}`;
+ try{localStorage.setItem('bdiCart',JSON.stringify(C))}catch(e){}};
+const renderOrd=()=>{const t=O;const row=(l,k,d='X')=>`<dt>${l}:</dt><dd>${v(t[k],d)}</dd>`;
+ $('pOrd').innerHTML=`<div class="od"><div class="tt">ORDEN DE DETENCIÓN | EMITIDO ${v(t.emit,hoy)}</div><div class="nm">${t.nombre?esc(t.nombre).toUpperCase():ph('NOMBRE APELLIDO')}</div>
+ <b>DESCRIPCIÓN</b><dl>${row('Edad','edad','XX')}${row('Cabello','cabello')}${row('Vello facial','vello')}${row('Color de ojos','ojos')}${row('Sexo','sexo','M/F')}${row('Raza','raza')}${row('Tatuajes','tatuajes')}</dl><br>
+ <dl>${row('Vehículo','vehiculo')}${row('Teléfono','tel')}</dl><br><dl>${row('Riesgo','riesgo')}</dl><br>
+ <div style="font-size:12px">DELITOS: <b>${v(t.delitos,'X')}</b></div><hr><b>OBSERVACIONES</b><div style="font-size:12px">${v(t.obs,'Narrativa..')}</div></div>`;
+ try{localStorage.setItem('bdiOrd',JSON.stringify(O))}catch(e){}};
+fC.addEventListener('input',e=>{const el=e.target;if(el.dataset.k){C[el.dataset.k][+el.dataset.i][el.dataset.n]=el.value}else if(el.type==='checkbox'){C.brig=[...$('cBrig').querySelectorAll('input:checked')].map(c=>c.value)}else if(el.name)C[el.name]=el.value;renderCart()});
+fC.addEventListener('change',e=>{if(e.target.name==='tiposs'){C.tiposs=e.target.value;renderCart()}});
+fC.addEventListener('click',e=>{const a=e.target.closest('[data-add]'),d=e.target.closest('[data-del]');
+ if(a){C[a.dataset.add].push({});drawReps(a.dataset.add);renderCart();const box=$(REPS[a.dataset.add].box);box.lastElementChild.querySelector('input').focus()}
+ if(d){C[d.dataset.del].splice(+d.dataset.i,1);drawReps(d.dataset.del);renderCart()}});
+fO.addEventListener('input',e=>{if(e.target.name){O[e.target.name]=e.target.value;renderOrd()}});
+$('genTabs').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;[...$('genTabs').children].forEach(x=>x.classList.toggle('on',x===b));$('gen-cart').hidden=b.dataset.g!=='cart';$('gen-orden').hidden=b.dataset.g!=='orden'});
+// HTML con estilos en línea, para que Google Docs/Word respeten el formato al pegar
+const E=x=>esc(x).replace(/\n/g,'<br>');
+const docHTML=which=>{const vv=(x,d)=>E(val(x,d));
+ if(which==='pCart'){const t=C;const TNR="font-family:'Times New Roman',Times,serif;font-size:11pt;color:#000;";
+  const p=(h,ex='')=>`<p style="${TNR}margin:0 0 4pt 0;${ex}">${h}</p>`;const H=x=>`<p style="${TNR}font-weight:bold;margin:12pt 0 6pt 0;">${x}</p>`;const U=x=>`<span style="text-decoration:underline;">${x}</span>`;
+  return `<div style="${TNR}">
+<p style="font-family:Arial,sans-serif;font-size:16pt;font-weight:bold;text-align:center;margin:0 0 14pt 0;color:#000;">BRIGADA DE INVESTIGACIONES</p>
+<table style="width:100%;border-collapse:collapse;border:none;"><tr>
+<td style="border:none;vertical-align:middle;width:50%;"><span style="font-family:'Rockwell','Roboto Slab',Georgia,serif;font-size:40pt;font-weight:900;color:#00224c;">BDI</span></td>
+<td style="border:none;vertical-align:top;text-align:right;${TNR}font-size:9pt;"><i>Ministerio Público</i><br>Brigada de Investigaciones<br>${vv(t.fecha,hoy)}<br>[${vv(t.titular,'Detective titular del Informe')}]</td></tr></table>
+<p style="${TNR}margin:14pt 0 0 0;">${U('DETECTIVE A CARGO:')} ${vv(t.cargo,'Responder')}<br>${U('DETECTIVES ASIGNADOS:')} ${vv(t.asignados,'Responder')}<br>${U('FECHA DE EMISIÓN:')} ${vv(t.emision,hoy)}<br>${U('BRIGADAS INVOLUCRADAS:')} ${t.brig.length?E(t.brig.join(', ')):'Responder'}</p>
+${H('DATOS DEL HECHO')}${p(`Fecha y hora de los sucesos: ${vv(t.fhora,'')}<br>Dirección Sitio del suceso: ${vv(t.dir,'')}<br>Tipo de S.S.: ${E(t.tiposs||'Abierto')}.`)}
+${H('DATOS DE TESTIGOS')}${t.test.map((x,i)=>p(`${t.test.length>1?`<b>Testigo ${i+1}</b><br>`:''}Nombre completo: ${vv(x.nombre,'')}<br>Teléfono: ${vv(x.tel,'')}`,'margin-bottom:8pt;')).join('')}
+${H('I. NARRATIVA DE LA DENUNCIA:')}${p(vv(t.narr,'Se recibe llamado al 134…'))}
+${H('II. EVIDENCIAS:')}${p(t.ev.map((x,i)=>`EVIDENCIA ${i+1}: N.U.E. #${vv(x.nue,'XXXXX')}${x.desc?' — '+E(x.desc):''}`).join('<br>'))}
+${H('III. SOSPECHOSOS INVOLUCRADOS:')}${t.sos.map((x,i)=>p(`Sospechoso ${i+1}:<br><br>Nombre y apellido: ${vv(x.nombre,'')}<br>Edad: ${vv(x.edad,'')}<br>Número telefónico: ${vv(x.tel,'')}<br>Imagen: ${vv(x.img,'')}`,'margin-bottom:10pt;')).join('')}
+${H('IV. CARGOS IMPUTABLES:')}${p(vv(t.cargos,'Responder'))}<br>
+<table style="width:100%;border-collapse:collapse;border:1px solid #000;">
+<tr><td colspan="2" style="border:1px solid #000;padding:4pt 6pt;text-align:center;${TNR}font-weight:bold;">V. AVANCE CRONOLÓGICO DEL CASO:</td></tr>
+${t.av.map(x=>`<tr><td style="border:1px solid #000;padding:4pt 6pt;text-align:center;width:28%;${TNR}">${vv(x.fecha,'00.MES.026')}</td><td style="border:1px solid #000;padding:4pt 6pt;text-align:center;${TNR}">${vv(x.txt,'Responder')}</td></tr>`).join('')}
+</table>
+${H('VI. ACUERDO DE CONFIDENCIALIDAD:')}${p('Bajo ninguna circunstancia este documento, su contenido o cualquier información relacionada con la investigación en curso debe ser divulgado, discutido o comentado con persona alguna o entidad externa a la Brigada de Investigaciones o Ministerio Público sin la autorización expresa y por escrito del Detective a cargo.','text-align:justify;')}
+${H('VII. ADVERTENCIA DE CONFIDENCIALIDAD:')}${p('La divulgación no autorizada de la información contenida en este informe constituye una violación grave de los protocolos de seguridad y de la ética profesional. Tal acción puede conllevar consecuencias disciplinarias severas, así como cargos administrativos, civiles y penales, incluyendo pero no limitado a: obstrucción a la justicia, complicidad después del hecho y violación de la confidencialidad de la investigación, de conformidad con el Código Penal Chileno y los reglamentos internos de la BDI.','text-align:justify;')}
+</div>`}
+ const t=O;const AR="font-family:Arial,Helvetica,sans-serif;color:#000;";
+ const row=(l,k,d='X')=>`<tr><td style="border:none;padding:0 8pt 0 0;${AR}font-size:10pt;width:110pt;">${l.toUpperCase()}:</td><td style="border:none;padding:0;${AR}font-size:10pt;">${vv(t[k],d)}</td></tr>`;
+ const tb=r=>`<table style="border-collapse:collapse;border:none;margin:0 0 10pt 0;">${r}</table>`;
+ return `<div style="${AR}">
+<p style="${AR}font-size:9pt;margin:0;">ORDEN DE DETENCIÓN | EMITIDO ${vv(t.emit,hoy)}</p>
+<p style="${AR}font-size:24pt;font-weight:bold;margin:6pt 0 10pt 0;">${t.nombre?E(t.nombre).toUpperCase():'NOMBRE APELLIDO'}</p>
+<p style="${AR}font-size:11pt;font-weight:bold;margin:0;">DESCRIPCIÓN</p>
+${tb(row('Edad','edad','XX')+row('Cabello','cabello')+row('Vello facial','vello')+row('Color de ojos','ojos')+row('Sexo','sexo','M/F')+row('Raza','raza')+row('Tatuajes','tatuajes'))}
+${tb(row('Vehículo','vehiculo')+row('Teléfono','tel'))}
+${tb(row('Riesgo','riesgo'))}
+<p style="${AR}font-size:10pt;margin:0 0 8pt 0;padding-bottom:8pt;border-bottom:1px solid #000;">DELITOS: <b>${vv(t.delitos,'X')}</b></p>
+<p style="${AR}font-size:11pt;font-weight:bold;margin:8pt 0 0 0;">OBSERVACIONES</p>
+<p style="${AR}font-size:10pt;margin:0;">${vv(t.obs,'Narrativa..')}</p>
+</div>`};
+const copyDoc=async(pid,okid)=>{const el=$(pid).cloneNode(true);el.querySelectorAll('.ph').forEach(p=>p.replaceWith(document.createTextNode(p.textContent)));
+ const html=`<meta charset="utf-8">${docHTML(pid)}`,txt=el.innerText;let ok='';
+ try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([txt],{type:'text/plain'})})]);ok='¡Copiado con formato! Pégalo en Google Docs.'}
+ catch(e){try{await navigator.clipboard.writeText(txt);ok='¡Copiado como texto!'}catch(e2){ok='No se pudo copiar: selecciona la vista previa y usa Ctrl+C.'}}
+ $(okid).textContent=ok;setTimeout(()=>$(okid).textContent='',4000)};
+$('cpCart').onclick=()=>copyDoc('pCart','okCart');$('cpOrd').onclick=()=>copyDoc('pOrd','okOrd');
+$('clCart').onclick=()=>{C={brig:[],test:[{}],ev:[{}],sos:[{}],av:[{}]};fC.reset();$('cBrig').querySelectorAll('input').forEach(c=>c.checked=false);['test','ev','sos','av'].forEach(drawReps);renderCart()};
+$('clOrd').onclick=()=>{O={};fO.reset();renderOrd()};
+renderCart();renderOrd();
+
+// ===== exportar a .docx =====
+let DL=null,DX=null;
+const loadDocx=()=>DX?Promise.resolve(DX):new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/docx@9.15.4/dist/index.iife.js';sc.onload=()=>{DX=window.docx;ok(DX)};sc.onerror=ko;document.head.appendChild(sc)});
+const directDL={save:async({filename,data})=>{const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return {status:'saved'}}};
+(async()=>{if(!window.claude){DL=directDL}else{try{DL=await window.claude.use('downloads')}catch(e){DL=null}}
+ if(DL){$('dlCart').hidden=false;$('dlOrd').hidden=false}
+ else $('dlNote').textContent='La descarga en Word solo aparece al abrir la página con una cuenta de la organización; desde el link público usa Copiar documento.'})();
+const val=(x,d)=>x&&String(x).trim()?String(x):d;
+const safeName=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9 ._-]/g,'').trim().replace(/\s+/g,'_')||'documento';
+const buildCart=D=>{const {Document,Paragraph,TextRun,Table,TableRow,TableCell,AlignmentType,WidthType,BorderStyle}=D;const F='Times New Roman';
+ const R=(t,o={})=>new TextRun({text:t,font:F,size:22,...o});
+ const P=(runs,o={})=>new Paragraph({children:Array.isArray(runs)?runs:[runs],spacing:{after:60},...o});
+ const H=t=>P(R(t,{bold:true}),{spacing:{before:240,after:120}});
+ const lines=t=>String(t).split('\n').map(l=>P(R(l)));
+ const none={style:BorderStyle.NONE,size:0,color:'FFFFFF'};const nb={top:none,bottom:none,left:none,right:none,insideHorizontal:none,insideVertical:none};
+ const t=C,ch=[];
+ ch.push(P(new TextRun({text:'BRIGADA DE INVESTIGACIONES',font:'Arial',bold:true,size:32}),{alignment:AlignmentType.CENTER,spacing:{after:300}}));
+ ch.push(new Table({width:{size:100,type:WidthType.PERCENTAGE},borders:nb,rows:[new TableRow({children:[
+  new TableCell({borders:nb,children:[P(new TextRun({text:'BDI',font:'Rockwell',bold:true,size:96,color:'00224C'}))]}),
+  new TableCell({borders:nb,children:[P(R('Ministerio Público',{italics:true,size:18}),{alignment:AlignmentType.RIGHT}),P(R('Brigada de Investigaciones',{size:18}),{alignment:AlignmentType.RIGHT}),P(R(val(t.fecha,hoy),{size:18}),{alignment:AlignmentType.RIGHT}),P(R('['+val(t.titular,'Detective titular del Informe')+']',{size:18}),{alignment:AlignmentType.RIGHT})]})]})]}));
+ ch.push(P(R(''),{spacing:{after:200}}));
+ [['DETECTIVE A CARGO:',val(t.cargo,'Responder')],['DETECTIVES ASIGNADOS:',val(t.asignados,'Responder')],['FECHA DE EMISIÓN:',val(t.emision,hoy)],['BRIGADAS INVOLUCRADAS:',t.brig.length?t.brig.join(', '):'Responder']].forEach(([a,b])=>ch.push(P([R(a,{underline:{}}),R(' '+b)],{spacing:{after:0}})));
+ ch.push(H('DATOS DEL HECHO'));ch.push(P(R('Fecha y hora de los sucesos: '+val(t.fhora,''))),P(R('Dirección Sitio del suceso: '+val(t.dir,''))),P(R('Tipo de S.S.: '+(t.tiposs||'Abierto')+'.')));
+ ch.push(H('DATOS DE TESTIGOS'));t.test.forEach((x,i)=>{if(t.test.length>1)ch.push(P(R('Testigo '+(i+1),{bold:true})));ch.push(P(R('Nombre completo: '+val(x.nombre,''))),P(R('Teléfono: '+val(x.tel,''))))});
+ ch.push(H('I. NARRATIVA DE LA DENUNCIA:'));ch.push(...lines(val(t.narr,'Se recibe llamado al 134…')));
+ ch.push(H('II. EVIDENCIAS:'));t.ev.forEach((x,i)=>ch.push(P(R(`EVIDENCIA ${i+1}: N.U.E. #${val(x.nue,'XXXXX')}${x.desc?' — '+x.desc:''}`))));
+ ch.push(H('III. SOSPECHOSOS INVOLUCRADOS:'));t.sos.forEach((x,i)=>ch.push(P(R(`Sospechoso ${i+1}:`)),P(R('')),P(R('Nombre y apellido: '+val(x.nombre,''))),P(R('Edad: '+val(x.edad,''))),P(R('Número telefónico: '+val(x.tel,''))),P(R('Imagen: '+val(x.img,'')),{spacing:{after:160}})));
+ ch.push(H('IV. CARGOS IMPUTABLES:'));ch.push(...lines(val(t.cargos,'Responder')));
+ ch.push(P(R('')));
+ ch.push(new Table({width:{size:100,type:WidthType.PERCENTAGE},rows:[new TableRow({children:[new TableCell({columnSpan:2,children:[P(R('V. AVANCE CRONOLÓGICO DEL CASO:',{bold:true}),{alignment:AlignmentType.CENTER})]})]}),
+  ...t.av.map(x=>new TableRow({children:[new TableCell({width:{size:28,type:WidthType.PERCENTAGE},children:[P(R(val(x.fecha,'00.MES.026')),{alignment:AlignmentType.CENTER})]}),new TableCell({children:lines(val(x.txt,'Responder'))})]}))]}));
+ ch.push(H('VI. ACUERDO DE CONFIDENCIALIDAD:'));ch.push(P(R('Bajo ninguna circunstancia este documento, su contenido o cualquier información relacionada con la investigación en curso debe ser divulgado, discutido o comentado con persona alguna o entidad externa a la Brigada de Investigaciones o Ministerio Público sin la autorización expresa y por escrito del Detective a cargo.'),{alignment:AlignmentType.JUSTIFIED}));
+ ch.push(H('VII. ADVERTENCIA DE CONFIDENCIALIDAD:'));ch.push(P(R('La divulgación no autorizada de la información contenida en este informe constituye una violación grave de los protocolos de seguridad y de la ética profesional. Tal acción puede conllevar consecuencias disciplinarias severas, así como cargos administrativos, civiles y penales, incluyendo pero no limitado a: obstrucción a la justicia, complicidad después del hecho y violación de la confidencialidad de la investigación, de conformidad con el Código Penal Chileno y los reglamentos internos de la BDI.'),{alignment:AlignmentType.JUSTIFIED}));
+ return new Document({sections:[{properties:{page:{margin:{top:1200,bottom:1200,left:1500,right:1300}}},children:ch}]})};
+const buildOrd=D=>{const {Document,Paragraph,TextRun,TabStopType,BorderStyle}=D;const F='Arial';const t=O;
+ const R=(x,o={})=>new TextRun({text:x,font:F,size:20,...o});
+ const row=(l,k,d='X')=>new Paragraph({tabStops:[{type:TabStopType.LEFT,position:2300}],children:[R(l.toUpperCase()+':'),R('\t'+val(t[k],d))]});
+ const sp=()=>new Paragraph({children:[R('')]});
+ return new Document({sections:[{properties:{page:{margin:{top:1400,bottom:1200,left:1300,right:1300}}},children:[
+  new Paragraph({children:[R('ORDEN DE DETENCIÓN | EMITIDO '+val(t.emit,hoy),{size:18})]}),
+  new Paragraph({spacing:{before:120,after:160},children:[R(val(t.nombre,'NOMBRE APELLIDO').toUpperCase(),{bold:true,size:48})]}),
+  new Paragraph({children:[R('DESCRIPCIÓN',{bold:true,size:22})]}),
+  row('Edad','edad','XX'),row('Cabello','cabello'),row('Vello facial','vello'),row('Color de ojos','ojos'),row('Sexo','sexo','M/F'),row('Raza','raza'),row('Tatuajes','tatuajes'),sp(),
+  row('Vehículo','vehiculo'),row('Teléfono','tel'),sp(),row('Riesgo','riesgo'),sp(),
+  new Paragraph({border:{bottom:{style:BorderStyle.SINGLE,size:6,color:'000000',space:8}},spacing:{after:200},children:[R('DELITOS: '),R(val(t.delitos,'X'),{bold:true})]}),
+  new Paragraph({children:[R('OBSERVACIONES',{bold:true,size:22})]}),
+  ...val(t.obs,'Narrativa..').split('\n').map(l=>new Paragraph({children:[R(l)]}))]}]})};
+const doDL=async(which,okid,btn)=>{if(!DL)return;btn.disabled=true;const old=btn.textContent;btn.textContent='Generando…';
+ try{const D=await loadDocx();const doc=which==='cart'?buildCart(D):buildOrd(D);const blob=await D.Packer.toBlob(doc);
+  const name=which==='cart'?`Cartilla_BDI_${safeName(val(C.fecha,hoy))}.docx`:`Orden_Detencion_${safeName(val(O.nombre,'sin_nombre'))}.docx`;
+  await DL.save({filename:name,data:blob});$(okid).textContent='¡Documento descargado!'}
+ catch(e){$(okid).textContent=e&&e.code==='declined'?'Descarga cancelada.':e&&e.code==='rate_limited'?'Espera un momento e inténtalo de nuevo.':'No se pudo descargar; usa Copiar documento.'}
+ btn.disabled=false;btn.textContent=old;setTimeout(()=>$(okid).textContent='',4000)};
+$('dlCart').onclick=e=>doDL('cart','okCart',e.currentTarget);$('dlOrd').onclick=e=>doDL('ord','okOrd',e.currentTarget);
+}
+</script>
+</body>
+</html>
