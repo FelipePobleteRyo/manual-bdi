@@ -930,14 +930,14 @@ const MES=['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DI
 const hoy=(()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+'.'+MES[d.getMonth()]+'.'+String(d.getFullYear()).slice(1)})();
 const ph=t=>`<span class="ph">${t}</span>`;
 const v=(x,d)=>x&&String(x).trim()?esc(x).replace(/\n/g,'<br>'):ph(d);
-const REPS={test:{box:'rTest',f:[['nombre','Nombre completo'],['tel','Teléfono']]},ev:{box:'rEv',f:[['nue','N.U.E. #'],['desc','Descripción (opcional)']]},sos:{box:'rSos',f:[['nombre','Nombre y apellido'],['edad','Edad'],['tel','Número telefónico'],['img','Imagen (link)']]},av:{box:'rAv',f:[['fecha','Fecha'],['txt','Avance']]}};
+const REPS={test:{box:'rTest',f:[['nombre','Nombre completo'],['tel','Teléfono']]},ev:{box:'rEv',f:[['nue','N.U.E. #'],['desc','Descripción (opcional)']]},sos:{box:'rSos',f:[['nombre','Nombre y apellido'],['edad','Edad'],['tel','Número telefónico'],['img','Imagen']]},av:{box:'rAv',f:[['fecha','Fecha'],['txt','Avance']]}};
 let C={};try{C=JSON.parse(localStorage.getItem('bdiCart')||'{}')}catch(e){}
 let O={};try{O=JSON.parse(localStorage.getItem('bdiOrd')||'{}')}catch(e){}
 ['test','ev','sos','av'].forEach(k=>{if(!Array.isArray(C[k])||!C[k].length)C[k]=[{}]});
 if(!Array.isArray(C.brig))C.brig=[];
 const fC=$('fCart'),fO=$('fOrd');
 $('cBrig').innerHTML=units.map(([a])=>`<label><input type="checkbox" value="${a}"> ${a}</label>`).join('');
-const drawReps=k=>{const R=REPS[k];$(R.box).innerHTML=C[k].map((it,i)=>`<div class="rep">${C[k].length>1?`<button type="button" class="x" data-del="${k}" data-i="${i}" aria-label="Quitar">✕</button>`:''}<b style="font-size:13px">${{test:'Testigo',ev:'Evidencia',sos:'Sospechoso',av:'Avance'}[k]} ${i+1}</b><div class="two-c">${R.f.map(([n,l])=>`<label>${l}<input class="f" data-k="${k}" data-i="${i}" data-n="${n}" value="${esc(it[n]||'')}"></label>`).join('')}</div></div>`).join('')};
+const drawReps=k=>{const R=REPS[k];$(R.box).innerHTML=C[k].map((it,i)=>`<div class="rep">${C[k].length>1?`<button type="button" class="x" data-del="${k}" data-i="${i}" aria-label="Quitar">✕</button>`:''}<b style="font-size:13px">${{test:'Testigo',ev:'Evidencia',sos:'Sospechoso',av:'Avance'}[k]} ${i+1}</b><div class="two-c">${R.f.map(([n,l])=>n==='img'?`<label>${l}<input type="file" accept="image/png,image/jpeg,image/webp" data-k="${k}" data-i="${i}" data-n="img">${it.imgD?`<span style="display:flex;gap:8px;align-items:center"><img src="${it.imgD}" alt="" style="height:56px;border-radius:6px"><button type="button" class="b" data-rmimg="${i}" style="min-height:34px;padding:6px 12px;background:var(--chip);color:var(--ink)">Quitar foto</button></span>`:''}</label>`:`<label>${l}<input class="f" data-k="${k}" data-i="${i}" data-n="${n}" value="${esc(it[n]||'')}"></label>`).join('')}</div></div>`).join('')};
 const fill=(form,obj)=>[...form.elements].forEach(e=>{if(e.name&&obj[e.name]!=null)e.value=obj[e.name]});
 fill(fC,C);fill(fO,O);['test','ev','sos','av'].forEach(drawReps);
 [...$('cBrig').querySelectorAll('input')].forEach(c=>c.checked=C.brig.includes(c.value));
@@ -950,7 +950,7 @@ const renderCart=()=>{const t=C;
  <h4>DATOS DE TESTIGOS</h4>${t.test.map((x,i)=>`<p style="margin:0 0 6px">${t.test.length>1?`<b>Testigo ${i+1}</b><br>`:''}Nombre completo: ${v(x.nombre,'')}<br>Teléfono: ${v(x.tel,'')}</p>`).join('')}
  <h4>I. NARRATIVA DE LA DENUNCIA:</h4><p>${v(t.narr,'Se recibe llamado al 134…')}</p>
  <h4>II. EVIDENCIAS:</h4><p style="margin:0">${t.ev.map((x,i)=>`EVIDENCIA ${i+1}: N.U.E. #${v(x.nue,'XXXXX')}${x.desc?' — '+esc(x.desc):''}`).join('<br>')}</p>
- <h4>III. SOSPECHOSOS INVOLUCRADOS:</h4>${t.sos.map((x,i)=>`<p style="margin:0 0 8px">Sospechoso ${i+1}:<br><br>Nombre y apellido: ${v(x.nombre,'')}<br>Edad: ${v(x.edad,'')}<br>Número telefónico: ${v(x.tel,'')}<br>Imagen: ${v(x.img,'')}</p>`).join('')}
+ <h4>III. SOSPECHOSOS INVOLUCRADOS:</h4>${t.sos.map((x,i)=>`<p style="margin:0 0 8px">Sospechoso ${i+1}:<br><br>Nombre y apellido: ${v(x.nombre,'')}<br>Edad: ${v(x.edad,'')}<br>Número telefónico: ${v(x.tel,'')}<br>Imagen: ${x.imgD?`<br><img src="${x.imgD}" alt="" style="max-height:170px;max-width:60%;margin-top:4px">`:''}</p>`).join('')}
  <h4>IV. CARGOS IMPUTABLES:</h4><p>${v(t.cargos,'Responder')}</p>
  <table><tr><th colspan="2">V. AVANCE CRONOLÓGICO DEL CASO:</th></tr>${t.av.map(x=>`<tr><td style="width:28%">${v(x.fecha,'00.MES.026')}</td><td>${v(x.txt,'Responder')}</td></tr>`).join('')}</table>
  ${confid}`;
@@ -961,8 +961,12 @@ const renderOrd=()=>{const t=O;const row=(l,k,d='X')=>`<dt>${l}:</dt><dd>${v(t[k
  <dl>${row('Vehículo','vehiculo')}${row('Teléfono','tel')}</dl><br><dl>${row('Riesgo','riesgo')}</dl><br>
  <div style="font-size:12px">DELITOS: <b>${v(t.delitos,'X')}</b></div><hr><b>OBSERVACIONES</b><div style="font-size:12px">${v(t.obs,'Narrativa..')}</div></div>`;
  try{localStorage.setItem('bdiOrd',JSON.stringify(O))}catch(e){}};
-fC.addEventListener('input',e=>{const el=e.target;if(el.dataset.k){C[el.dataset.k][+el.dataset.i][el.dataset.n]=el.value}else if(el.type==='checkbox'){C.brig=[...$('cBrig').querySelectorAll('input:checked')].map(c=>c.value)}else if(el.name)C[el.name]=el.value;renderCart()});
-fC.addEventListener('change',e=>{if(e.target.name==='tiposs'){C.tiposs=e.target.value;renderCart()}});
+fC.addEventListener('input',e=>{const el=e.target;if(el.type==='file')return;if(el.dataset.k){C[el.dataset.k][+el.dataset.i][el.dataset.n]=el.value}else if(el.type==='checkbox'){C.brig=[...$('cBrig').querySelectorAll('input:checked')].map(c=>c.value)}else if(el.name)C[el.name]=el.value;renderCart()});
+fC.addEventListener('change',e=>{const el=e.target;if(el.name==='tiposs'){C.tiposs=el.value;renderCart();return}
+ if(el.type==='file'&&el.dataset.n==='img'){const f=el.files[0];if(!f)return;const i=+el.dataset.i;
+  scaleImg(f,700).then(([d,w,h])=>{Object.assign(C.sos[i],{imgD:d,imgW:w,imgH:h});drawReps('sos');renderCart()})}});
+fC.addEventListener('click',e=>{const b=e.target.closest('[data-rmimg]');if(!b)return;const x=C.sos[+b.dataset.rmimg];delete x.imgD;delete x.imgW;delete x.imgH;drawReps('sos');renderCart()});
+function scaleImg(f,max){return new Promise((ok,ko)=>{const r=new FileReader();r.onerror=ko;r.onload=()=>{const im=new Image();im.onerror=ko;im.onload=()=>{const sc=Math.min(1,max/Math.max(im.width,im.height));const cv=document.createElement('canvas');cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);ok([cv.toDataURL('image/jpeg',.82),cv.width,cv.height])};im.src=r.result};r.readAsDataURL(f)})}
 fC.addEventListener('click',e=>{const a=e.target.closest('[data-add]'),d=e.target.closest('[data-del]');
  if(a){C[a.dataset.add].push({});drawReps(a.dataset.add);renderCart();const box=$(REPS[a.dataset.add].box);box.lastElementChild.querySelector('input').focus()}
  if(d){C[d.dataset.del].splice(+d.dataset.i,1);drawReps(d.dataset.del);renderCart()}});
@@ -984,7 +988,7 @@ ${H('DATOS DEL HECHO')}${p(`Fecha y hora de los sucesos: ${vv(t.fhora,'')}<br>Di
 ${H('DATOS DE TESTIGOS')}${t.test.map((x,i)=>p(`${t.test.length>1?`<b>Testigo ${i+1}</b><br>`:''}Nombre completo: ${vv(x.nombre,'')}<br>Teléfono: ${vv(x.tel,'')}`,'margin-bottom:8pt;')).join('')}
 ${H('I. NARRATIVA DE LA DENUNCIA:')}${p(vv(t.narr,'Se recibe llamado al 134…'))}
 ${H('II. EVIDENCIAS:')}${p(t.ev.map((x,i)=>`EVIDENCIA ${i+1}: N.U.E. #${vv(x.nue,'XXXXX')}${x.desc?' — '+E(x.desc):''}`).join('<br>'))}
-${H('III. SOSPECHOSOS INVOLUCRADOS:')}${t.sos.map((x,i)=>p(`Sospechoso ${i+1}:<br><br>Nombre y apellido: ${vv(x.nombre,'')}<br>Edad: ${vv(x.edad,'')}<br>Número telefónico: ${vv(x.tel,'')}<br>Imagen: ${vv(x.img,'')}`,'margin-bottom:10pt;')).join('')}
+${H('III. SOSPECHOSOS INVOLUCRADOS:')}${t.sos.map((x,i)=>p(`Sospechoso ${i+1}:<br><br>Nombre y apellido: ${vv(x.nombre,'')}<br>Edad: ${vv(x.edad,'')}<br>Número telefónico: ${vv(x.tel,'')}<br>Imagen: ${x.imgD?`<br><img src="${x.imgD}" alt="" width="${Math.min(300,x.imgW)}" style="max-width:300px;">`:''}`,'margin-bottom:10pt;')).join('')}
 ${H('IV. CARGOS IMPUTABLES:')}${p(vv(t.cargos,'Responder'))}<br>
 <table style="width:100%;border-collapse:collapse;border:1px solid #000;">
 <tr><td colspan="2" style="border:1px solid #000;padding:4pt 6pt;text-align:center;${TNR}font-weight:bold;">V. AVANCE CRONOLÓGICO DEL CASO:</td></tr>
@@ -1043,7 +1047,7 @@ const buildCart=D=>{const {Document,Paragraph,TextRun,Table,TableRow,TableCell,A
  ch.push(H('DATOS DE TESTIGOS'));t.test.forEach((x,i)=>{if(t.test.length>1)ch.push(P(R('Testigo '+(i+1),{bold:true})));ch.push(P(R('Nombre completo: '+val(x.nombre,''))),P(R('Teléfono: '+val(x.tel,''))))});
  ch.push(H('I. NARRATIVA DE LA DENUNCIA:'));ch.push(...lines(val(t.narr,'Se recibe llamado al 134…')));
  ch.push(H('II. EVIDENCIAS:'));t.ev.forEach((x,i)=>ch.push(P(R(`EVIDENCIA ${i+1}: N.U.E. #${val(x.nue,'XXXXX')}${x.desc?' — '+x.desc:''}`))));
- ch.push(H('III. SOSPECHOSOS INVOLUCRADOS:'));t.sos.forEach((x,i)=>ch.push(P(R(`Sospechoso ${i+1}:`)),P(R('')),P(R('Nombre y apellido: '+val(x.nombre,''))),P(R('Edad: '+val(x.edad,''))),P(R('Número telefónico: '+val(x.tel,''))),P(R('Imagen: '+val(x.img,'')),{spacing:{after:160}})));
+ ch.push(H('III. SOSPECHOSOS INVOLUCRADOS:'));t.sos.forEach((x,i)=>ch.push(P(R(`Sospechoso ${i+1}:`)),P(R('')),P(R('Nombre y apellido: '+val(x.nombre,''))),P(R('Edad: '+val(x.edad,''))),P(R('Número telefónico: '+val(x.tel,''))),P(R('Imagen:'),{spacing:{after:x.imgD?40:160}}),...(x.imgD?[new D.Paragraph({spacing:{after:160},children:[new D.ImageRun({type:'jpg',data:b64(x.imgD),transformation:{width:Math.min(240,x.imgW),height:Math.round(Math.min(240,x.imgW)*x.imgH/x.imgW)}})]})]:[])));
  ch.push(H('IV. CARGOS IMPUTABLES:'));ch.push(...lines(val(t.cargos,'Responder')));
  ch.push(P(R('')));
  ch.push(new Table({width:{size:100,type:WidthType.PERCENTAGE},rows:[new TableRow({children:[new TableCell({columnSpan:2,children:[P(R('V. AVANCE CRONOLÓGICO DEL CASO:',{bold:true}),{alignment:AlignmentType.CENTER})]})]}),
