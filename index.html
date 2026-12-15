@@ -740,8 +740,8 @@ footer strong{display:block;font:500 24px Oswald,sans-serif;margin-bottom:8px;co
     <label>Descripción de la especie<textarea class="f" name="desc" placeholder="01 objeto, de color X…" style="min-height:70px"></textarea></label>
    </fieldset>
    <fieldset><legend>Imágenes</legend>
-    <label>Imagen panorámica<input type="file" accept="image/png,image/jpeg,image/webp" id="nImg1"></label>
-    <label>Imagen cercana<input type="file" accept="image/png,image/jpeg,image/webp" id="nImg2"></label>
+    <label>Imagen panorámica<input type="file" accept="image/png,image/jpeg,image/webp" id="nImg1"></label><button type="button" class="b rmN" data-k="p" hidden style="justify-self:start;min-height:36px;padding:6px 14px;background:var(--chip);color:var(--ink)">✕ Quitar foto</button>
+    <label>Imagen cercana<input type="file" accept="image/png,image/jpeg,image/webp" id="nImg2"></label><button type="button" class="b rmN" data-k="c" hidden style="justify-self:start;min-height:36px;padding:6px 14px;background:var(--chip);color:var(--ink)">✕ Quitar foto</button>
     <small style="color:var(--mut)">Las fotos se quedan en tu navegador: no se suben a ningún lado.</small>
    </fieldset>
    <fieldset><legend>Cierre</legend>
@@ -1177,12 +1177,13 @@ const nueHTML=forCopy=>{const t=N;const vv=(x,d)=>x&&String(x).trim()?E(x):(forC
  <tr>${td2(L('Imagen cercana','')+img(NI.c))}</tr>
  <tr>${td(L('Observaciones',vv(t.obs,'No hay.')))}${td(L('Firma',SIG.d?'':vv(t.firma,''))+(SIG.d?`<br><img src="${SIG.d}" alt="Firma" style="max-height:60px;max-width:100%" ${forCopy?`width="${Math.round(Math.min(160,SIG.w*55/SIG.h))}"`:''}>${t.firma?`<br><span style="font-size:9pt">${E(t.firma)}</span>`:''}`:''))}</tr></table>
  <p ${forCopy?`style="${AR}color:${BL};font-size:8pt;text-align:center;margin-top:12pt;"`:'class="ft"'}>La siguiente información proporcionada es completamente confidencial por parte de la BDI y el Ministerio Público. La divulgación y mal uso de este informe podría poner en riesgo una investigación o algunas de las personas mencionadas en este archivo.</p></div>`};
-const renderNue=()=>{$('pNue').innerHTML=nueHTML(false);try{localStorage.setItem('bdiNue',JSON.stringify(N))}catch(e){}};
+const renderNue=()=>{$('pNue').innerHTML=nueHTML(false);document.querySelectorAll('.rmN').forEach(b=>b.hidden=!NI[b.dataset.k]);try{localStorage.setItem('bdiNue',JSON.stringify(N))}catch(e){}};
 fN.addEventListener('input',e=>{if(e.target.name){N[e.target.name]=e.target.value;renderNue()}});
 fN.addEventListener('change',e=>{if(e.target.name==='unidad'){N.unidad=e.target.value;renderNue()}});
 const readImg=(inp,k)=>inp.addEventListener('change',()=>{const f=inp.files[0];if(!f){NI[k]='';renderNue();return}
  const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,1200/Math.max(im.width,im.height));const cv=document.createElement('canvas');cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);NI[k]=cv.toDataURL('image/jpeg',.85);NI[k+'w']=cv.width;NI[k+'h']=cv.height;renderNue()};im.src=r.result};r.readAsDataURL(f)});
 readImg($('nImg1'),'p');readImg($('nImg2'),'c');
+fN.addEventListener('click',e=>{const b=e.target.closest('.rmN');if(!b)return;const k=b.dataset.k;NI[k]='';$(k==='p'?'nImg1':'nImg2').value='';renderNue()});
 $('clNue').onclick=()=>{N={};NI.p=NI.c='';fN.reset();if(P.b){$('nUnidad').value=P.b;N.unidad=P.b}renderNue()};
 renderNue();
 const b64=d=>{const s=atob(d.split(',')[1]);const a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a};
