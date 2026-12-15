@@ -103,6 +103,23 @@ dl.glo dt{font:500 19px Oswald,sans-serif;color:var(--hd)}dl.glo dd{margin:4px 0
 .ladder div:hover{transform:scale(1.04)}
 .ladder div.me{background:var(--y);color:#00224c;box-shadow:0 0 0 3px var(--navy)}
 </style>
+<style>
+main>section.off,#inicio.off{display:none}
+.view-in{animation:vin .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes vin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.home{max-width:1080px;margin:0 auto;padding:36px 0 10px}
+.home h2{margin-bottom:6px}
+.hcards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));margin-top:18px}
+.hcard{display:flex;gap:14px;align-items:flex-start;text-decoration:none;color:var(--ink);background:var(--card);box-shadow:0 1px 3px #0002;border-top:3px solid var(--navy);padding:16px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.hcard:hover,.hcard:focus-visible{transform:translateY(-4px);box-shadow:0 8px 20px #0003;border-top-color:var(--y);outline:none}
+.hcard .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:500 17px Oswald,sans-serif}
+.hcard b{font:500 19px/1.15 Oswald,sans-serif;color:var(--hd);display:block}
+.hcard small{color:var(--mut);font-size:13px}
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:40px;padding-top:20px;border-top:2px solid var(--line)}
+.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;background:var(--card);box-shadow:0 1px 3px #0002;padding:12px 18px;min-width:min(100%,220px);color:var(--ink);transition:transform .2s}
+.pager a:hover{transform:translateY(-2px)}.pager a small{color:var(--mut)}.pager a b{font:500 18px Oswald,sans-serif;color:var(--hd)}
+.pager a.nx{margin-left:auto;text-align:right}
+</style>
 </head>
 <body>
 <div id="prog"></div>
@@ -208,7 +225,7 @@ nav.toc a:hover,nav.toc a:focus-visible,nav.toc a.on{background:#fff;color:var(-
 </aside>
 <div id="veil"></div>
 <main>
-<div style="padding:0 20px"><div class="hero">
+<div id="inicio" class="view" style="padding:0 20px"><div class="hero">
  <div>
   <h1>Manual del funcionario de la Brigada de Investigaciones</h1>
   <p>Radio, jerarquía, criminalística, base legal y procedimientos policiales, ordenados para consultarlos rápido en servicio. Uso exclusivo de miembros de la BDI.</p>
@@ -1188,6 +1205,32 @@ const buildNue=D=>{const {Document,Paragraph,TextRun,Table,TableRow,TableCell,Al
    new TableRow({children:[cell([LV('Imagen cercana',''),...imgP('c')],{columnSpan:2})]}),
    new TableRow({children:[cell(LV('Observaciones',val(t.obs,'No hay.'))),cell(LV('Firma',val(t.firma,'')))]})]}),
   new Paragraph({spacing:{before:300},alignment:AlignmentType.CENTER,children:[R('La siguiente información proporcionada es completamente confidencial por parte de la BDI y el Ministerio Público. La divulgación y mal uso de este informe podría poner en riesgo una investigación o algunas de las personas mencionadas en este archivo.',{size:16,color:BL})]})]}]})};
+
+// ===== vista por secciones (una "ventana" a la vez) =====
+const VIEWS=[$('inicio'),...secs];
+const titleOf=sec=>sec.querySelector('h2').textContent.replace(/^\d+\.\s*/,'').trim();
+const DESC={normativas:'Cartilla, N.U.E. y orden de detención: cuándo usar cada una.',unidades:'Las 7 brigadas del Complejo Metropolitano Oriente.',radio:'Alfabeto, claves Q, códigos, deletreador y práctica.',jerarquia:'Los 14 grados y dónde estás tú.',armamento:'Glock, escopeta, SAF y Galil: cuándo corresponde cada una.',criminalistica:'Locard, sitio del suceso, evidencias y métodos de rastreo.',legal:'Arts. 83, 130 y 181 del C.P.P. explicados en simple.',papeleo:'Cartilla, N.U.E., registro de detención y flujo del papeleo.',procedimientos:'Detenciones, uso de la fuerza, persecuciones, allanamientos y flagrancia.',generadores:'Arma la cartilla, la orden o el N.U.E. y descárgalos en Word.',casos:'12 situaciones de rol para entrenar tu criterio.',glosario:'SS, N.U.E., EPP, PROCEPOL y más términos.'};
+const firstLine=sec=>DESC[sec.id]||'';
+// tarjetas de inicio
+const home=document.createElement('div');home.className='home';
+home.innerHTML=`<h2>Secciones del manual</h2><p style="color:var(--mut);margin:12px 0 0">Elige una sección. Cada una se abre por separado, como una ventana.</p><div class="hcards">${secs.map((sec,i)=>`<a class="hcard" href="#${sec.id}"><span class="n">${i+1}</span><span><b>${esc(titleOf(sec))}</b><small>${esc(firstLine(sec)).slice(0,90)}${firstLine(sec).length>90?'…':''}</small></span></a>`).join('')}</div>`;
+$('inicio').appendChild(home);
+// paginador al final de cada sección
+secs.forEach((sec,i)=>{const pv=i?secs[i-1]:null,nx=secs[i+1];const pg=document.createElement('div');pg.className='pager';
+ pg.innerHTML=`<a href="#${pv?pv.id:'inicio'}"><small>← Anterior</small><b>${pv?esc(titleOf(pv)):'Inicio'}</b></a>`+(nx?`<a class="nx" href="#${nx.id}"><small>Siguiente →</small><b>${esc(titleOf(nx))}</b></a>`:`<a class="nx" href="#inicio"><small>Volver</small><b>Inicio</b></a>`);sec.appendChild(pg)});
+// "Inicio" en el menú lateral
+nav.insertAdjacentHTML('afterbegin',`<div class="grp" data-s="inicio"><a class="l1" href="#inicio"><span class="n">⌂</span>Inicio</a><div class="subs"><div></div></div></div>`);
+const route=h=>{h=(h||'').replace(/^#/,'');if(h==='turno'){openT();return}
+ let target=h&&document.getElementById(h);let view=target?(target.id==='inicio'?target:target.closest('main>section[id]')):null;if(!view){view=$('inicio');target=null}
+ VIEWS.forEach(v=>{const on=v===view;v.classList.toggle('off',!on);if(on){v.classList.remove('view-in');void v.offsetWidth;v.classList.add('view-in')}});
+ nav.querySelectorAll('.grp').forEach(g=>{const on=g.dataset.s===view.id;g.classList.toggle('open',on);g.querySelector('.l1').classList.toggle('on',on)});
+ view.querySelectorAll('.reveal:not(.in)').forEach(e=>e.classList.add('in'));
+ if(target&&target!==view&&target.tagName==='H3'){setTimeout(()=>target.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}),60)}
+ else scrollTo({top:view.id==='inicio'?0:Math.max(0,document.querySelector('.layout').offsetTop-4),behavior:'auto'})};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href');if(h.length<2||h==='#turno')return;
+ e.preventDefault();closeM();if(location.hash===h)route(h);else location.hash=h});
+addEventListener('hashchange',()=>{if(location.hash!=='#turno')route(location.hash)});
+route(location.hash==='#turno'?'':location.hash);
 }
 </script>
 </body>
