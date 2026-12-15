@@ -218,6 +218,9 @@ nav.toc a:hover,nav.toc a:focus-visible,nav.toc a.on{background:#fff;color:var(-
    <select id="pfR" aria-label="Tu grado"></select>
    <select id="pfB" aria-label="Tu brigada"></select>
    <small id="pfMsg"></small>
+   <b style="margin-top:4px">Mi firma</b>
+   <label class="sigup" style="display:grid;gap:6px;font-size:13px;color:#cbd6e6">Sube tu firma (PNG, mejor con fondo transparente)<input type="file" id="sigIn" accept="image/png,image/jpeg,image/webp" style="font-size:13px;color:#fff"></label>
+   <div id="sigBox" style="display:none;gap:8px;align-items:center"><span style="background:#fff;border-radius:6px;padding:4px 8px;display:inline-flex"><img id="sigPrev" alt="Tu firma" style="height:44px"></span><button type="button" id="sigDel" style="background:none;border:1px solid #ffffff55;color:#fff;border-radius:999px;padding:6px 12px;cursor:pointer">Quitar</button></div>
   </div>
   <nav id="sideNav"></nav>
   <div class="side-ft">«Investigar para detener, y no detener para investigar.»</div>
@@ -801,6 +804,8 @@ footer strong{display:block;font:500 24px Oswald,sans-serif;margin-bottom:8px;co
 <script>
 {
 const $=id=>document.getElementById(id);
+var SIG={d:'',w:0,h:0};try{Object.assign(SIG,JSON.parse(localStorage.getItem('bdiFirma')||'{}'))}catch(e){}
+
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const units=[["BRIANCO","Antinarcóticos y Crimen Organizado"],["BIRO","Investigadora de Robos"],["BH","Homicidios"],["BAPOL","Aeropolicial"],["BRTM","Reacción Táctica Metropolitana"],["BIP","Inteligencia Policial"],["BIPE","Investigaciones Policiales Especiales"]];
@@ -970,13 +975,13 @@ const renderCart=()=>{const t=C;
  <h4>III. SOSPECHOSOS INVOLUCRADOS:</h4>${t.sos.map((x,i)=>`<p style="margin:0 0 8px">Sospechoso ${i+1}:<br><br>Nombre y apellido: ${v(x.nombre,'')}<br>Edad: ${v(x.edad,'')}<br>Número telefónico: ${v(x.tel,'')}<br>Imagen: ${x.imgD?`<br><img src="${x.imgD}" alt="" style="max-height:170px;max-width:60%;margin-top:4px">`:''}</p>`).join('')}
  <h4>IV. CARGOS IMPUTABLES:</h4><p>${v(t.cargos,'Responder')}</p>
  <table><tr><th colspan="2">V. AVANCE CRONOLÓGICO DEL CASO:</th></tr>${t.av.map(x=>`<tr><td style="width:28%">${v(x.fecha,'00.MES.026')}</td><td>${v(x.txt,'Responder')}</td></tr>`).join('')}</table>
- ${confid}`;
+ ${confid}${SIG.d?`<div style="margin-top:28px;text-align:center"><img src="${SIG.d}" alt="Firma" style="max-height:90px;max-width:55%"><div style="border-top:1px solid #111;width:50%;margin:2px auto 0;padding-top:4px;font-size:12px">${v(t.titular,'Detective titular del Informe')}</div></div>`:''}`;
  try{localStorage.setItem('bdiCart',JSON.stringify(C))}catch(e){}};
 const renderOrd=()=>{const t=O;const row=(l,k,d='X')=>`<dt>${l}:</dt><dd>${v(t[k],d)}</dd>`;
  $('pOrd').innerHTML=`<div class="od"><div class="tt">ORDEN DE DETENCIÓN | EMITIDO ${v(t.emit,hoy)}</div><div class="nm">${t.nombre?esc(t.nombre).toUpperCase():ph('NOMBRE APELLIDO')}</div>
  <b>DESCRIPCIÓN</b><dl>${row('Edad','edad','XX')}${row('Cabello','cabello')}${row('Vello facial','vello')}${row('Color de ojos','ojos')}${row('Sexo','sexo','M/F')}${row('Raza','raza')}${row('Tatuajes','tatuajes')}</dl><br>
  <dl>${row('Vehículo','vehiculo')}${row('Teléfono','tel')}</dl><br><dl>${row('Riesgo','riesgo')}</dl><br>
- <div style="font-size:12px">DELITOS: <b>${v(t.delitos,'X')}</b></div><hr><b>OBSERVACIONES</b><div style="font-size:12px">${v(t.obs,'Narrativa..')}</div></div>`;
+ <div style="font-size:12px">DELITOS: <b>${v(t.delitos,'X')}</b></div><hr><b>OBSERVACIONES</b><div style="font-size:12px">${v(t.obs,'Narrativa..')}</div>${SIG.d?`<div style="margin-top:26px;text-align:right"><img src="${SIG.d}" alt="Firma" style="max-height:80px;max-width:45%"></div>`:''}</div>`;
  try{localStorage.setItem('bdiOrd',JSON.stringify(O))}catch(e){}};
 fC.addEventListener('input',e=>{const el=e.target;if(el.type==='file')return;if(el.dataset.k){C[el.dataset.k][+el.dataset.i][el.dataset.n]=el.value}else if(el.type==='checkbox'){C.brig=[...$('cBrig').querySelectorAll('input:checked')].map(c=>c.value)}else if(el.name)C[el.name]=el.value;renderCart()});
 fC.addEventListener('change',e=>{const el=e.target;if(el.name==='tiposs'){C.tiposs=el.value;renderCart();return}
@@ -1012,7 +1017,7 @@ ${H('IV. CARGOS IMPUTABLES:')}${p(vv(t.cargos,'Responder'))}<br>
 ${t.av.map(x=>`<tr><td style="border:1px solid #000;padding:4pt 6pt;text-align:center;width:28%;${TNR}">${vv(x.fecha,'00.MES.026')}</td><td style="border:1px solid #000;padding:4pt 6pt;text-align:center;${TNR}">${vv(x.txt,'Responder')}</td></tr>`).join('')}
 </table>
 ${H('VI. ACUERDO DE CONFIDENCIALIDAD:')}${p('Bajo ninguna circunstancia este documento, su contenido o cualquier información relacionada con la investigación en curso debe ser divulgado, discutido o comentado con persona alguna o entidad externa a la Brigada de Investigaciones o Ministerio Público sin la autorización expresa y por escrito del Detective a cargo.','text-align:justify;')}
-${H('VII. ADVERTENCIA DE CONFIDENCIALIDAD:')}${p('La divulgación no autorizada de la información contenida en este informe constituye una violación grave de los protocolos de seguridad y de la ética profesional. Tal acción puede conllevar consecuencias disciplinarias severas, así como cargos administrativos, civiles y penales, incluyendo pero no limitado a: obstrucción a la justicia, complicidad después del hecho y violación de la confidencialidad de la investigación, de conformidad con el Código Penal Chileno y los reglamentos internos de la BDI.','text-align:justify;')}
+${H('VII. ADVERTENCIA DE CONFIDENCIALIDAD:')}${p('La divulgación no autorizada de la información contenida en este informe constituye una violación grave de los protocolos de seguridad y de la ética profesional. Tal acción puede conllevar consecuencias disciplinarias severas, así como cargos administrativos, civiles y penales, incluyendo pero no limitado a: obstrucción a la justicia, complicidad después del hecho y violación de la confidencialidad de la investigación, de conformidad con el Código Penal Chileno y los reglamentos internos de la BDI.','text-align:justify;')}${SIG.d?`<p style="text-align:center;margin:24pt 0 0 0;"><img src="${SIG.d}" width="${Math.round(Math.min(220,SIG.w*90/SIG.h))}" alt="Firma"><br><span style="${TNR}">${vv(t.titular,'Detective titular del Informe')}</span></p>`:''}
 </div>`}
  const t=O;const AR="font-family:Arial,Helvetica,sans-serif;color:#000;";
  const row=(l,k,d='X')=>`<tr><td style="border:none;padding:0 8pt 0 0;${AR}font-size:10pt;width:110pt;">${l.toUpperCase()}:</td><td style="border:none;padding:0;${AR}font-size:10pt;">${vv(t[k],d)}</td></tr>`;
@@ -1026,7 +1031,7 @@ ${tb(row('Vehículo','vehiculo')+row('Teléfono','tel'))}
 ${tb(row('Riesgo','riesgo'))}
 <p style="${AR}font-size:10pt;margin:0 0 8pt 0;padding-bottom:8pt;border-bottom:1px solid #000;">DELITOS: <b>${vv(t.delitos,'X')}</b></p>
 <p style="${AR}font-size:11pt;font-weight:bold;margin:8pt 0 0 0;">OBSERVACIONES</p>
-<p style="${AR}font-size:10pt;margin:0;">${vv(t.obs,'Narrativa..')}</p>
+<p style="${AR}font-size:10pt;margin:0;">${vv(t.obs,'Narrativa..')}</p>${SIG.d?`<p style="text-align:right;margin-top:20pt;"><img src="${SIG.d}" width="${Math.round(Math.min(200,SIG.w*80/SIG.h))}" alt="Firma"></p>`:''}
 </div>`};
 const copyDoc=async(pid,okid)=>{const el=$(pid).cloneNode(true);el.querySelectorAll('.ph').forEach(p=>p.replaceWith(document.createTextNode(p.textContent)));
  const html=`<meta charset="utf-8">${docHTML(pid)}`,txt=el.innerText;let ok='';
@@ -1071,6 +1076,7 @@ const buildCart=D=>{const {Document,Paragraph,TextRun,Table,TableRow,TableCell,A
   ...t.av.map(x=>new TableRow({children:[new TableCell({width:{size:28,type:WidthType.PERCENTAGE},children:[P(R(val(x.fecha,'00.MES.026')),{alignment:AlignmentType.CENTER})]}),new TableCell({children:lines(val(x.txt,'Responder'))})]}))]}));
  ch.push(H('VI. ACUERDO DE CONFIDENCIALIDAD:'));ch.push(P(R('Bajo ninguna circunstancia este documento, su contenido o cualquier información relacionada con la investigación en curso debe ser divulgado, discutido o comentado con persona alguna o entidad externa a la Brigada de Investigaciones o Ministerio Público sin la autorización expresa y por escrito del Detective a cargo.'),{alignment:AlignmentType.JUSTIFIED}));
  ch.push(H('VII. ADVERTENCIA DE CONFIDENCIALIDAD:'));ch.push(P(R('La divulgación no autorizada de la información contenida en este informe constituye una violación grave de los protocolos de seguridad y de la ética profesional. Tal acción puede conllevar consecuencias disciplinarias severas, así como cargos administrativos, civiles y penales, incluyendo pero no limitado a: obstrucción a la justicia, complicidad después del hecho y violación de la confidencialidad de la investigación, de conformidad con el Código Penal Chileno y los reglamentos internos de la BDI.'),{alignment:AlignmentType.JUSTIFIED}));
+ if(SIG.d){ch.push(new Paragraph({alignment:AlignmentType.CENTER,spacing:{before:480},children:[sigRun(D,200,80)]}),P(R(val(t.titular,'Detective titular del Informe')),{alignment:AlignmentType.CENTER}))}
  return new Document({sections:[{properties:{page:{margin:{top:1200,bottom:1200,left:1500,right:1300}}},children:ch}]})};
 const buildOrd=D=>{const {Document,Paragraph,TextRun,TabStopType,BorderStyle}=D;const F='Arial';const t=O;
  const R=(x,o={})=>new TextRun({text:x,font:F,size:20,...o});
@@ -1084,7 +1090,7 @@ const buildOrd=D=>{const {Document,Paragraph,TextRun,TabStopType,BorderStyle}=D;
   row('Vehículo','vehiculo'),row('Teléfono','tel'),sp(),row('Riesgo','riesgo'),sp(),
   new Paragraph({border:{bottom:{style:BorderStyle.SINGLE,size:6,color:'000000',space:8}},spacing:{after:200},children:[R('DELITOS: '),R(val(t.delitos,'X'),{bold:true})]}),
   new Paragraph({children:[R('OBSERVACIONES',{bold:true,size:22})]}),
-  ...val(t.obs,'Narrativa..').split('\n').map(l=>new Paragraph({children:[R(l)]}))]}]})};
+  ...val(t.obs,'Narrativa..').split('\n').map(l=>new Paragraph({children:[R(l)]})),...(SIG.d?[new Paragraph({alignment:D.AlignmentType.RIGHT,spacing:{before:400},children:[sigRun(D,180,70)]})]:[])]}]})};
 const doDL=async(which,okid,btn)=>{if(!DL)return;btn.disabled=true;const old=btn.textContent;btn.textContent='Generando…';
  try{const D=await loadDocx();const doc=which==='cart'?buildCart(D):which==='nue'?buildNue(D):buildOrd(D);const blob=await D.Packer.toBlob(doc);
   const name=which==='nue'?`NUE_${safeName(val(N.caso,'caso'))}_${safeName(val(N.fecha,hoy))}.docx`:which==='cart'?`Cartilla_BDI_${safeName(val(C.fecha,hoy))}.docx`:`Orden_Detencion_${safeName(val(O.nombre,'sin_nombre'))}.docx`;
@@ -1169,7 +1175,7 @@ const nueHTML=forCopy=>{const t=N;const vv=(x,d)=>x&&String(x).trim()?E(x):(forC
  <tr>${td2(L('Descripción de la especie',vv(t.desc,'01 objeto, de color X').replace(/\n/g,'<br>')))}</tr>
  <tr>${td2(L('Imagen panorámica','')+img(NI.p))}</tr>
  <tr>${td2(L('Imagen cercana','')+img(NI.c))}</tr>
- <tr>${td(L('Observaciones',vv(t.obs,'No hay.')))}${td(L('Firma',vv(t.firma,'')))}</tr></table>
+ <tr>${td(L('Observaciones',vv(t.obs,'No hay.')))}${td(L('Firma',SIG.d?'':vv(t.firma,''))+(SIG.d?`<br><img src="${SIG.d}" alt="Firma" style="max-height:60px;max-width:100%" ${forCopy?`width="${Math.round(Math.min(160,SIG.w*55/SIG.h))}"`:''}>${t.firma?`<br><span style="font-size:9pt">${E(t.firma)}</span>`:''}`:''))}</tr></table>
  <p ${forCopy?`style="${AR}color:${BL};font-size:8pt;text-align:center;margin-top:12pt;"`:'class="ft"'}>La siguiente información proporcionada es completamente confidencial por parte de la BDI y el Ministerio Público. La divulgación y mal uso de este informe podría poner en riesgo una investigación o algunas de las personas mencionadas en este archivo.</p></div>`};
 const renderNue=()=>{$('pNue').innerHTML=nueHTML(false);try{localStorage.setItem('bdiNue',JSON.stringify(N))}catch(e){}};
 fN.addEventListener('input',e=>{if(e.target.name){N[e.target.name]=e.target.value;renderNue()}});
@@ -1203,7 +1209,7 @@ const buildNue=D=>{const {Document,Paragraph,TextRun,Table,TableRow,TableCell,Al
    ...[['Delito relacionado',val(t.delito,'Delito código penal')],['Dirección del S.S.',val(t.dir,'Calle, N°, comuna.')],['Lugar exacto de levantamiento',val(t.lugar,'En la habitación principal…')],['Descripción de la especie',val(t.desc,'01 objeto, de color X')]].map(([l,v])=>new TableRow({children:[cell(LV(l,v),{columnSpan:2})]})),
    new TableRow({children:[cell([LV('Imagen panorámica',''),...imgP('p')],{columnSpan:2})]}),
    new TableRow({children:[cell([LV('Imagen cercana',''),...imgP('c')],{columnSpan:2})]}),
-   new TableRow({children:[cell(LV('Observaciones',val(t.obs,'No hay.'))),cell(LV('Firma',val(t.firma,'')))]})]}),
+   new TableRow({children:[cell(LV('Observaciones',val(t.obs,'No hay.'))),cell(SIG.d?[LV('Firma',''),new Paragraph({children:[sigRun(D,150,55)]}),...(t.firma?[new Paragraph({children:[R(t.firma,{size:16})]})]:[])]:LV('Firma',val(t.firma,'')))]})]}),
   new Paragraph({spacing:{before:300},alignment:AlignmentType.CENTER,children:[R('La siguiente información proporcionada es completamente confidencial por parte de la BDI y el Ministerio Público. La divulgación y mal uso de este informe podría poner en riesgo una investigación o algunas de las personas mencionadas en este archivo.',{size:16,color:BL})]})]}]})};
 
 // ===== vista por secciones (una "ventana" a la vez) =====
@@ -1231,6 +1237,17 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
  e.preventDefault();closeM();if(location.hash===h)route(h);else location.hash=h});
 addEventListener('hashchange',()=>{if(location.hash!=='#turno')route(location.hash)});
 route(location.hash==='#turno'?'':location.hash);
+
+// ===== mi firma =====
+const sigRun=(D,maxW,maxH)=>{const r=Math.min(maxW/SIG.w,maxH/SIG.h);return new D.ImageRun({type:'png',data:b64(SIG.d),transformation:{width:Math.round(SIG.w*r),height:Math.round(SIG.h*r)}})};
+const showSig=()=>{$('sigBox').style.display=SIG.d?'flex':'none';if(SIG.d)$('sigPrev').src=SIG.d;renderCart();renderOrd();renderNue()};
+$('sigIn').addEventListener('change',()=>{const f=$('sigIn').files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{
+ const sc=Math.min(1,600/im.width,300/im.height);const cv=document.createElement('canvas');cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);const x=cv.getContext('2d');x.drawImage(im,0,0,cv.width,cv.height);
+ // si viene con fondo blanco, lo vuelve transparente
+ const id=x.getImageData(0,0,cv.width,cv.height),p=id.data;for(let i=0;i<p.length;i+=4){const m=Math.min(p[i],p[i+1],p[i+2]);if(m>235)p[i+3]=0;else if(m>200)p[i+3]=Math.min(p[i+3],Math.round((235-m)/35*255))}x.putImageData(id,0,0);
+ SIG={d:cv.toDataURL('image/png'),w:cv.width,h:cv.height};try{localStorage.setItem('bdiFirma',JSON.stringify(SIG))}catch(e){}$('sigIn').value='';showSig()};im.src=rd.result};rd.readAsDataURL(f)});
+$('sigDel').onclick=()=>{SIG={d:'',w:0,h:0};try{localStorage.removeItem('bdiFirma')}catch(e){}showSig()};
+showSig();
 }
 </script>
 </body>
