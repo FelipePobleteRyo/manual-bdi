@@ -646,12 +646,21 @@ footer strong{display:block;font:500 24px Oswald,sans-serif;margin-bottom:8px;co
 .paper .od dl{display:grid;grid-template-columns:120px 1fr;margin:0;font-size:12px}.paper .od dt{text-transform:uppercase}.paper .od dd{margin:0}
 .paper .od hr{border:0;border-top:1px solid #111;margin:12px 0}
 .paper .ph{color:#999}
+.paper .nu{font-family:Arial,sans-serif;color:#000}
+.paper .nu .ntop{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;margin-bottom:12px}
+.paper .nu .lgs{font:900 34px/1 "Roboto Slab",serif;color:#1f3864}
+.paper .nu .ttl{text-align:center}.paper .nu .ttl b{display:block;font-size:16px}.paper .nu .ttl span{font-size:10px}
+.paper .nu table td{text-align:left;font:12px Arial,sans-serif}
+.paper .nu .lb{color:#2f5597;font-weight:700}.paper .nu .vl{font-weight:700;color:#000}
+.paper .nu .hd2 td{background:#2f5597;color:#fff;text-align:center;font:700 15px Arial,sans-serif}
+.paper .nu img{max-width:100%;max-height:220px;display:block;margin-top:6px}
+.paper .nu .ft{color:#2f5597;font-size:10px;text-align:center;margin-top:14px}
 .gen-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
 </style>
 <section id="generadores">
  <h2>10. Generadores <span>de documentos</span></h2>
  <div class="ess"><b class="t">CÓMO SE USA</b><ul><li>Elige el documento, llena los campos y mira la vista previa al lado.</li><li>Pulsa <b>Descargar Word (.docx)</b> para bajar el documento listo, o <b>Copiar documento</b> para pegarlo en tu copia de la plantilla.</li><li>Tu borrador se guarda solo en este navegador, para que no lo pierdas si cierras la página.</li></ul></div>
- <div class="gen-tabs" id="genTabs"><button class="b on" data-g="cart">Cartilla de investigación</button><button class="b" data-g="orden">Orden de detención</button><button class="b" disabled style="opacity:.5;cursor:default">N.U.E. (próximamente)</button></div>
+ <div class="gen-tabs" id="genTabs"><button class="b on" data-g="cart">Cartilla de investigación</button><button class="b" data-g="orden">Orden de detención</button><button class="b" data-g="nue">N.U.E. (evidencia)</button></div>
 
  <div class="gen" id="gen-cart">
   <form class="gform" id="fCart" autocomplete="off">
@@ -696,6 +705,31 @@ footer strong{display:block;font:500 24px Oswald,sans-serif;margin-bottom:8px;co
   </form>
   <div class="paper-wrap"><div class="paper" id="pOrd"></div>
    <div class="gen-bar"><button class="b y dl" id="dlOrd" hidden>⬇ Descargar Word (.docx)</button><button class="b y" id="cpOrd">Copiar documento</button><button class="b" id="clOrd" style="background:var(--chip);color:var(--ink)">Limpiar</button><span id="okOrd" style="font-weight:700"></span></div></div>
+ </div>
+
+ <div class="gen" id="gen-nue" hidden>
+  <form class="gform" id="fNue" autocomplete="off">
+   <fieldset><legend>Registro</legend>
+    <div class="two-c"><label>Caso anexo<input class="f" name="caso" placeholder="Ej: 015"></label><label>Fecha<input class="f" name="fecha" placeholder="15.DIC.026"></label></div>
+    <div class="two-c"><label>Detective<input class="f" name="det" placeholder="SBI. Felipe POBLETE"></label><label>Unidad<select class="f" name="unidad" id="nUnidad"></select></label></div>
+    <label>Delito relacionado<input class="f" name="delito" placeholder="Robo con intimidación (Art. 436 C.P.)"></label>
+   </fieldset>
+   <fieldset><legend>Levantamiento</legend>
+    <label>Dirección del S.S.<input class="f" name="dir" placeholder="Calle, N°, comuna."></label>
+    <label>Lugar exacto de levantamiento<input class="f" name="lugar" placeholder="En la habitación principal, bajo la cama…"></label>
+    <label>Descripción de la especie<textarea class="f" name="desc" placeholder="01 objeto, de color X…" style="min-height:70px"></textarea></label>
+   </fieldset>
+   <fieldset><legend>Imágenes</legend>
+    <label>Imagen panorámica<input type="file" accept="image/png,image/jpeg,image/webp" id="nImg1"></label>
+    <label>Imagen cercana<input type="file" accept="image/png,image/jpeg,image/webp" id="nImg2"></label>
+    <small style="color:var(--mut)">Las fotos se quedan en tu navegador: no se suben a ningún lado.</small>
+   </fieldset>
+   <fieldset><legend>Cierre</legend>
+    <div class="two-c"><label>Observaciones<input class="f" name="obs" placeholder="No hay."></label><label>Firma<input class="f" name="firma" placeholder="Nombre del detective"></label></div>
+   </fieldset>
+  </form>
+  <div class="paper-wrap"><div class="paper" id="pNue"></div>
+   <div class="gen-bar"><button class="b y dl" id="dlNue" hidden>⬇ Descargar Word (.docx)</button><button class="b y" id="cpNue">Copiar documento</button><button class="b" id="clNue" style="background:var(--chip);color:var(--ink)">Limpiar</button><span id="okNue" style="font-weight:700"></span></div></div>
  </div>
  <p style="font-size:13px;color:var(--mut)" id="dlNote">Al copiar se intenta mantener negritas y tablas; si tu navegador no lo permite, se copia como texto simple.</p>
 </section>
@@ -933,10 +967,11 @@ fC.addEventListener('click',e=>{const a=e.target.closest('[data-add]'),d=e.targe
  if(a){C[a.dataset.add].push({});drawReps(a.dataset.add);renderCart();const box=$(REPS[a.dataset.add].box);box.lastElementChild.querySelector('input').focus()}
  if(d){C[d.dataset.del].splice(+d.dataset.i,1);drawReps(d.dataset.del);renderCart()}});
 fO.addEventListener('input',e=>{if(e.target.name){O[e.target.name]=e.target.value;renderOrd()}});
-$('genTabs').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;[...$('genTabs').children].forEach(x=>x.classList.toggle('on',x===b));$('gen-cart').hidden=b.dataset.g!=='cart';$('gen-orden').hidden=b.dataset.g!=='orden'});
+$('genTabs').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;[...$('genTabs').children].forEach(x=>x.classList.toggle('on',x===b));['cart','orden','nue'].forEach(g=>$('gen-'+g).hidden=b.dataset.g!==g)});
 // HTML con estilos en línea, para que Google Docs/Word respeten el formato al pegar
 const E=x=>esc(x).replace(/\n/g,'<br>');
 const docHTML=which=>{const vv=(x,d)=>E(val(x,d));
+ if(which==='pNue')return nueHTML(true);
  if(which==='pCart'){const t=C;const TNR="font-family:'Times New Roman',Times,serif;font-size:11pt;color:#000;";
   const p=(h,ex='')=>`<p style="${TNR}margin:0 0 4pt 0;${ex}">${h}</p>`;const H=x=>`<p style="${TNR}font-weight:bold;margin:12pt 0 6pt 0;">${x}</p>`;const U=x=>`<span style="text-decoration:underline;">${x}</span>`;
   return `<div style="${TNR}">
@@ -987,7 +1022,7 @@ let DL=null,DX=null;
 const loadDocx=()=>DX?Promise.resolve(DX):new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/docx@9.15.4/dist/index.iife.js';sc.onload=()=>{DX=window.docx;ok(DX)};sc.onerror=ko;document.head.appendChild(sc)});
 const directDL={save:async({filename,data})=>{const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return {status:'saved'}}};
 (async()=>{if(!window.claude){DL=directDL}else{try{DL=await window.claude.use('downloads')}catch(e){DL=null}}
- if(DL){$('dlCart').hidden=false;$('dlOrd').hidden=false}
+ if(DL){$('dlCart').hidden=false;$('dlOrd').hidden=false;$('dlNue').hidden=false}
  else $('dlNote').textContent='La descarga en Word solo aparece al abrir la página con una cuenta de la organización; desde el link público usa Copiar documento.'})();
 const val=(x,d)=>x&&String(x).trim()?String(x):d;
 const safeName=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9 ._-]/g,'').trim().replace(/\s+/g,'_')||'documento';
@@ -1030,11 +1065,12 @@ const buildOrd=D=>{const {Document,Paragraph,TextRun,TabStopType,BorderStyle}=D;
   new Paragraph({children:[R('OBSERVACIONES',{bold:true,size:22})]}),
   ...val(t.obs,'Narrativa..').split('\n').map(l=>new Paragraph({children:[R(l)]}))]}]})};
 const doDL=async(which,okid,btn)=>{if(!DL)return;btn.disabled=true;const old=btn.textContent;btn.textContent='Generando…';
- try{const D=await loadDocx();const doc=which==='cart'?buildCart(D):buildOrd(D);const blob=await D.Packer.toBlob(doc);
-  const name=which==='cart'?`Cartilla_BDI_${safeName(val(C.fecha,hoy))}.docx`:`Orden_Detencion_${safeName(val(O.nombre,'sin_nombre'))}.docx`;
+ try{const D=await loadDocx();const doc=which==='cart'?buildCart(D):which==='nue'?buildNue(D):buildOrd(D);const blob=await D.Packer.toBlob(doc);
+  const name=which==='nue'?`NUE_${safeName(val(N.caso,'caso'))}_${safeName(val(N.fecha,hoy))}.docx`:which==='cart'?`Cartilla_BDI_${safeName(val(C.fecha,hoy))}.docx`:`Orden_Detencion_${safeName(val(O.nombre,'sin_nombre'))}.docx`;
   await DL.save({filename:name,data:blob});$(okid).textContent='¡Documento descargado!'}
  catch(e){$(okid).textContent=e&&e.code==='declined'?'Descarga cancelada.':e&&e.code==='rate_limited'?'Espera un momento e inténtalo de nuevo.':'No se pudo descargar; usa Copiar documento.'}
  btn.disabled=false;btn.textContent=old;setTimeout(()=>$(okid).textContent='',4000)};
+$('dlNue').onclick=e=>doDL('nue','okNue',e.currentTarget);$('cpNue').onclick=()=>copyDoc('pNue','okNue');
 $('dlCart').onclick=e=>doDL('cart','okCart',e.currentTarget);$('dlOrd').onclick=e=>doDL('ord','okOrd',e.currentTarget);
 
 // ===== casos de práctica =====
@@ -1085,6 +1121,69 @@ $('tAlpha').innerHTML=Object.entries(AL).map(([k,w])=>`<span><b>${k}</b>${w}</sp
 $('tSpell').addEventListener('input',e=>{const v=e.target.value.toUpperCase().normalize('NFD').replace(/[̀-̂̄-ͯ]/g,'').normalize('NFC');const out=[];
  for(let i=0;i<v.length;i++){const c=v[i];if(c==='L'&&v[i+1]==='L'){out.push('Doble lima');i++;continue}out.push(AL[c]||(/\d/.test(c)?NUM[+c]:c==='Ñ'?'Eñe':c.trim()?c:'—'))}
  $('tSpellOut').textContent=out.join(' · ')});
+
+// ===== N.U.E. =====
+let N={};try{N=JSON.parse(localStorage.getItem('bdiNue')||'{}')}catch(e){}
+const NI={p:'',c:''};
+const fN=$('fNue');
+$('nUnidad').innerHTML='<option value="">— Brigada —</option>'+units.map(([a,n])=>`<option value="${a}">${a} · ${n}</option>`).join('');
+fill(fN,N);if(!N.unidad&&P.b){$('nUnidad').value=P.b;N.unidad=P.b}
+const nueHTML=forCopy=>{const t=N;const vv=(x,d)=>x&&String(x).trim()?E(x):(forCopy?E(d):ph(d));
+ const BL='#2f5597',AR='font-family:Arial,Helvetica,sans-serif;';
+ const L=(lab,val)=>forCopy?`<span style="${AR}color:${BL};font-weight:bold;">${lab}:</span> <span style="${AR}font-weight:bold;color:#000;">${val}</span>`:`<span class="lb">${lab}:</span> <span class="vl">${val}</span>`;
+ const td=(h,ex='')=>forCopy?`<td style="border:1px solid #000;padding:5pt 6pt;${AR}font-size:10pt;${ex}">${h}</td>`:`<td style="${ex}">${h}</td>`;
+ const td2=h=>forCopy?`<td colspan="2" style="border:1px solid #000;padding:5pt 6pt;font-family:Arial,Helvetica,sans-serif;font-size:10pt;">${h}</td>`:`<td colspan="2">${h}</td>`;
+ const img=d=>d?`<img src="${d}" alt="" style="max-width:100%;max-height:220px;">`:'';
+ const unit=t.unidad?(units.find(u=>u[0]===t.unidad)||[t.unidad])[0]:'';
+ const head=forCopy?`<table style="width:100%;border-collapse:collapse;border:none;"><tr><td style="border:none;width:22%;${AR}font-size:28pt;font-weight:900;color:#1f3864;">BDI</td><td style="border:none;text-align:center;${AR}"><b style="font-size:14pt;">N.U.E.</b><br><span style="font-size:8pt;">Ministerio Público - Brigada de Investigaciones</span></td><td style="border:none;width:22%;text-align:right;${AR}font-size:28pt;font-weight:900;color:#1f3864;">BDI</td></tr></table>`
+  :`<div class="ntop"><div class="lgs">BDI</div><div class="ttl"><b>N.U.E.</b><span>Ministerio Público - Brigada de Investigaciones</span></div><div class="lgs">BDI</div></div>`;
+ const tb=forCopy?'style="width:100%;border-collapse:collapse;border:1px solid #000;"':'';
+ const caso=`<table ${forCopy?'style="width:70%;margin:0 auto 14pt auto;border-collapse:collapse;border:1px solid #000;"':'style="width:70%;margin:0 auto 14px"'}><tr>${td(`<span style="${AR}color:${BL};font-weight:bold;font-size:12pt;">Caso anexo:</span> <b style="font-size:12pt;">${vv(t.caso,'X')}</b>`,'text-align:center;')}${td(`<span style="${AR}color:${BL};font-weight:bold;font-size:12pt;">Fecha:</span> <b style="font-size:12pt;">${vv(t.fecha,hoy)}</b>`,'text-align:center;')}</tr></table>`;
+ const hd=forCopy?`<tr><td colspan="2" style="border:1px solid #000;background:${BL};color:#fff;text-align:center;padding:5pt;${AR}font-size:12pt;font-weight:bold;">INFORMACIÓN DEL REGISTRO</td></tr>`:'<tr class="hd2"><td colspan="2">INFORMACIÓN DEL REGISTRO</td></tr>';
+ return `<div class="nu" style="${AR}color:#000;">${head}${caso}<table ${tb}>${hd}
+ <tr>${td(L('Detective',vv(t.det,'XXX. Nombre APELLIDO')))}${td(L('Unidad',unit?E(unit):(forCopy?'Brigada':ph('Brigada'))))}</tr>
+ <tr>${td2(L('Delito relacionado',vv(t.delito,'Delito código penal')))}</tr>
+ <tr>${td2(L('Dirección del S.S.',vv(t.dir,'Calle, N°, comuna.')))}</tr>
+ <tr>${td2(L('Lugar exacto de levantamiento',vv(t.lugar,'En la habitación principal…')))}</tr>
+ <tr>${td2(L('Descripción de la especie',vv(t.desc,'01 objeto, de color X').replace(/\n/g,'<br>')))}</tr>
+ <tr>${td2(L('Imagen panorámica','')+img(NI.p))}</tr>
+ <tr>${td2(L('Imagen cercana','')+img(NI.c))}</tr>
+ <tr>${td(L('Observaciones',vv(t.obs,'No hay.')))}${td(L('Firma',vv(t.firma,'')))}</tr></table>
+ <p ${forCopy?`style="${AR}color:${BL};font-size:8pt;text-align:center;margin-top:12pt;"`:'class="ft"'}>La siguiente información proporcionada es completamente confidencial por parte de la BDI y el Ministerio Público. La divulgación y mal uso de este informe podría poner en riesgo una investigación o algunas de las personas mencionadas en este archivo.</p></div>`};
+const renderNue=()=>{$('pNue').innerHTML=nueHTML(false);try{localStorage.setItem('bdiNue',JSON.stringify(N))}catch(e){}};
+fN.addEventListener('input',e=>{if(e.target.name){N[e.target.name]=e.target.value;renderNue()}});
+fN.addEventListener('change',e=>{if(e.target.name==='unidad'){N.unidad=e.target.value;renderNue()}});
+const readImg=(inp,k)=>inp.addEventListener('change',()=>{const f=inp.files[0];if(!f){NI[k]='';renderNue();return}
+ const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,1200/Math.max(im.width,im.height));const cv=document.createElement('canvas');cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);NI[k]=cv.toDataURL('image/jpeg',.85);NI[k+'w']=cv.width;NI[k+'h']=cv.height;renderNue()};im.src=r.result};r.readAsDataURL(f)});
+readImg($('nImg1'),'p');readImg($('nImg2'),'c');
+$('clNue').onclick=()=>{N={};NI.p=NI.c='';fN.reset();if(P.b){$('nUnidad').value=P.b;N.unidad=P.b}renderNue()};
+renderNue();
+const b64=d=>{const s=atob(d.split(',')[1]);const a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a};
+const buildNue=D=>{const {Document,Paragraph,TextRun,Table,TableRow,TableCell,AlignmentType,WidthType,BorderStyle,ShadingType,ImageRun}=D;const F='Arial',BL='2F5597',t=N;
+ const R=(x,o={})=>new TextRun({text:x,font:F,size:20,...o});
+ const LV=(l,v)=>new Paragraph({children:[R(l+': ',{bold:true,color:BL}),R(v,{bold:true})]});
+ const none={style:BorderStyle.NONE,size:0,color:'FFFFFF'};const nb={top:none,bottom:none,left:none,right:none};
+ const cell=(ch,o={})=>new TableCell({margins:{top:80,bottom:80,left:100,right:100},children:Array.isArray(ch)?ch:[ch],...o});
+ const imgP=(k)=>{if(!NI[k])return [];const w=480,h=Math.round(w*NI[k+'h']/NI[k+'w']);return [new Paragraph({children:[new ImageRun({type:'jpg',data:b64(NI[k]),transformation:{width:w,height:Math.min(h,360)}})]})]};
+ const unit=t.unidad||'Brigada';
+ return new Document({sections:[{properties:{page:{margin:{top:900,bottom:900,left:1000,right:1000}}},children:[
+  new Table({width:{size:100,type:WidthType.PERCENTAGE},borders:{...nb,insideHorizontal:none,insideVertical:none},rows:[new TableRow({children:[
+   new TableCell({borders:nb,width:{size:22,type:WidthType.PERCENTAGE},children:[new Paragraph({children:[R('BDI',{bold:true,size:56,color:'1F3864',font:'Rockwell'})]})]}),
+   new TableCell({borders:nb,children:[new Paragraph({alignment:AlignmentType.CENTER,children:[R('N.U.E.',{bold:true,size:28})]}),new Paragraph({alignment:AlignmentType.CENTER,children:[R('Ministerio Público - Brigada de Investigaciones',{size:16})]})]}),
+   new TableCell({borders:nb,width:{size:22,type:WidthType.PERCENTAGE},children:[new Paragraph({alignment:AlignmentType.RIGHT,children:[R('BDI',{bold:true,size:56,color:'1F3864',font:'Rockwell'})]})]})]})]}),
+  new Paragraph({children:[R('')]}),
+  new Table({width:{size:70,type:WidthType.PERCENTAGE},alignment:AlignmentType.CENTER,rows:[new TableRow({children:[
+   cell(new Paragraph({alignment:AlignmentType.CENTER,children:[R('Caso anexo: ',{bold:true,color:BL,size:24}),R(val(t.caso,'X'),{bold:true,size:24})]})),
+   cell(new Paragraph({alignment:AlignmentType.CENTER,children:[R('Fecha: ',{bold:true,color:BL,size:24}),R(val(t.fecha,hoy),{bold:true,size:24})]}))]})]}),
+  new Paragraph({children:[R('')]}),
+  new Table({width:{size:100,type:WidthType.PERCENTAGE},rows:[
+   new TableRow({children:[cell(new Paragraph({alignment:AlignmentType.CENTER,children:[R('INFORMACIÓN DEL REGISTRO',{bold:true,color:'FFFFFF',size:24})]}),{columnSpan:2,shading:{type:ShadingType.CLEAR,fill:BL,color:'auto'}})]}),
+   new TableRow({children:[cell(LV('Detective',val(t.det,'XXX. Nombre APELLIDO'))),cell(LV('Unidad',unit))]}),
+   ...[['Delito relacionado',val(t.delito,'Delito código penal')],['Dirección del S.S.',val(t.dir,'Calle, N°, comuna.')],['Lugar exacto de levantamiento',val(t.lugar,'En la habitación principal…')],['Descripción de la especie',val(t.desc,'01 objeto, de color X')]].map(([l,v])=>new TableRow({children:[cell(LV(l,v),{columnSpan:2})]})),
+   new TableRow({children:[cell([LV('Imagen panorámica',''),...imgP('p')],{columnSpan:2})]}),
+   new TableRow({children:[cell([LV('Imagen cercana',''),...imgP('c')],{columnSpan:2})]}),
+   new TableRow({children:[cell(LV('Observaciones',val(t.obs,'No hay.'))),cell(LV('Firma',val(t.firma,'')))]})]}),
+  new Paragraph({spacing:{before:300},alignment:AlignmentType.CENTER,children:[R('La siguiente información proporcionada es completamente confidencial por parte de la BDI y el Ministerio Público. La divulgación y mal uso de este informe podría poner en riesgo una investigación o algunas de las personas mencionadas en este archivo.',{size:16,color:BL})]})]}]})};
 }
 </script>
 </body>
